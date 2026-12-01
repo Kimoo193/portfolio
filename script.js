@@ -50,13 +50,15 @@ sections.forEach((s) => s && navIo.observe(s));
 
 // Screenshot viewer.
 const viewer = document.getElementById('viewer');
-const vImg = document.getElementById('viewer-img');
+const vBody = document.getElementById('viewer-body');
 const vCap = document.getElementById('viewer-cap');
 document.querySelectorAll('.shot').forEach((btn) => {
   btn.addEventListener('click', () => {
     const img = btn.querySelector('img');
-    vImg.src = btn.dataset.full;
-    vImg.alt = img.alt;
+    const full = new Image();
+    full.src = btn.dataset.full;
+    full.alt = img.alt;
+    vBody.replaceChildren(full);
     vCap.textContent = btn.dataset.caption || '';
     viewer.classList.toggle('narrow', img.naturalHeight > img.naturalWidth);
     viewer.showModal();

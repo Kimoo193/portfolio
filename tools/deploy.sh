@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 python3 tools/build_cases.py
 
 out="$(mktemp -d)"
-cp -r index.html masna3.html subcover.html clinicqueue.html style.css script.js sitemap.xml _headers assets "$out"/
+cp -r index.html masna3.html subcover.html clinicqueue.html style.css script.js sitemap.xml robots.txt _headers assets "$out"/
 
 # Run from the output folder so wrangler never picks up another config.
 (cd "$out" && npx -y wrangler@latest pages deploy . --project-name kareem-mohamed --branch main --commit-dirty=true)

@@ -202,7 +202,9 @@ function initSystem() {
         const a = av ? docRect(av) : { r: 140, b: h.t + 180 };
         return { x0: a.r + 36, x1: W - 30, y0: h.t + 18, y1: Math.max(a.b - 6, h.t + 120), compact: true };
       }
-      return { x0: docRect(hero.querySelector('.hero-copy')).r + 20, x1: W - 22, y0: h.t + 30, y1: yMax, compact: false };
+      // tablets stack the hero, so there is no free column beside the copy
+      if (innerWidth < 1100) return null;
+      return { x0: docRect(hero.querySelector('.hero-copy')).r + 20, x1: W - 64, y0: h.t + 30, y1: yMax, compact: false };
     }
     const title = document.querySelector('.cs-title');
     const impact = document.querySelector('.cs-impact');
@@ -211,7 +213,7 @@ function initSystem() {
     const range = document.createRange();
     range.selectNodeContents(title);
     const w = docRect(wrapEl);
-    return { x0: Math.max(w.l + (w.r - w.l) * 0.55, range.getBoundingClientRect().right + 64), x1: W - 22, y0: w.t + 20, y1: docRect(impact).t - 20, compact: false };
+    return { x0: Math.max(w.l + (w.r - w.l) * 0.55, range.getBoundingClientRect().right + 64), x1: W - 64, y0: w.t + 20, y1: docRect(impact).t - 20, compact: false };
   };
 
   const layout = () => {
@@ -234,7 +236,7 @@ function initSystem() {
     // Side buses: only where the gutter beside the content is wide enough to stay clear of text.
     const wrapEl = document.querySelector('main .wrap');
     const gutter = wrapEl ? wrapEl.getBoundingClientRect().left + parseFloat(getComputedStyle(wrapEl).paddingLeft) : 0;
-    if (gutter >= 64) {
+    if (gutter >= 120) {
       const xl = snap(gutter / 2), xr = snap(W - gutter / 2);
       const secs = [...document.querySelectorAll('main section[id], main .cs-section[id]')].filter((el) => el.offsetHeight > 0);
       const foot = document.querySelector('.foot');

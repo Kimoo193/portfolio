@@ -24,8 +24,8 @@
 /* motion tokens: one language for the whole site */
 --ease-out: cubic-bezier(.23, 1, .32, 1);
 --ease-io: cubic-bezier(.65, 0, .35, 1);
---spring: linear(0, .051, .167, .308, .449, .578, .688, .777, .847, .899, .937, .964, .982, .994, 1, 1.004, 1.006, 1.006, 1.005, 1.003, 1.002, 1.001, 1);
---spring-pop: linear(0, .045, .152, .29, .435, .573, .695, .797, .878, .939, .982, 1.011, 1.028, 1.036, 1.038, 1.033, 1.022, 1.012, 1.005, 1.001, 1);
+--spring: cubic-bezier(.16, 1, .3, 1);
+--spring-pop: cubic-bezier(.16, 1, .3, 1);
 --t-fast: .16s;
 --t-ui: .28s;
 --t-move: .45s;
@@ -92,7 +92,7 @@ font: 600 15px/1 var(--f-body); text-decoration: none;
 border: 1px solid var(--cobalt);
 transition: transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui) var(--ease-out), background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--cobalt) 80%, transparent); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -10px rgba(15, 20, 26, .35); }
 .btn:active { transform: translateY(0) scale(.97); box-shadow: none; transition-duration: .08s; }
 .btn-quiet { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn-quiet:hover { border-color: var(--graphite); background: var(--paper); box-shadow: 0 8px 20px -12px rgba(15, 20, 26, .28); }

@@ -81,3 +81,16 @@ if (screens && matchMedia('(pointer: fine) and (prefers-reduced-motion: no-prefe
     });
   }, { passive: true });
 }
+
+// Hero scroll depth: portrait, screen and phone move at different speeds while the hero scrolls away.
+if (screens && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  let sraf = 0;
+  const onHeroScroll = () => {
+    if (sraf) return;
+    sraf = requestAnimationFrame(() => {
+      sraf = 0;
+      screens.style.setProperty('--sy', Math.min(scrollY / innerHeight, 1).toFixed(3));
+    });
+  };
+  addEventListener('scroll', onHeroScroll, { passive: true });
+}

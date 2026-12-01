@@ -20,7 +20,16 @@
 --wrap: 1200px;
 --gut: clamp(20px, 4vw, 40px);
 --r: 10px;
---ease: cubic-bezier(.2, .7, .2, 1);
+--ease: cubic-bezier(.23, 1, .32, 1);
+/* motion tokens: one language for the whole site */
+--ease-out: cubic-bezier(.23, 1, .32, 1);
+--ease-io: cubic-bezier(.65, 0, .35, 1);
+--spring: linear(0, .051, .167, .308, .449, .578, .688, .777, .847, .899, .937, .964, .982, .994, 1, 1.004, 1.006, 1.006, 1.005, 1.003, 1.002, 1.001, 1);
+--spring-pop: linear(0, .045, .152, .29, .435, .573, .695, .797, .878, .939, .982, 1.011, 1.028, 1.036, 1.038, 1.033, 1.022, 1.012, 1.005, 1.001, 1);
+--t-fast: .16s;
+--t-ui: .28s;
+--t-move: .45s;
+--t-enter: .9s;
 color-scheme: light;
 }
 [data-theme="dark"] {
@@ -81,11 +90,12 @@ padding: 12px 20px; border-radius: 8px;
 background: var(--cobalt); color: var(--cobalt-ink);
 font: 600 15px/1 var(--f-body); text-decoration: none;
 border: 1px solid var(--cobalt);
-transition: transform .2s var(--ease), background-color .2s;
+transition: transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui) var(--ease-out), background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
 }
-.btn:hover { transform: translateY(-1px); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--cobalt) 80%, transparent); }
+.btn:active { transform: translateY(0) scale(.97); box-shadow: none; transition-duration: .08s; }
 .btn-quiet { background: transparent; color: var(--ink); border-color: var(--line); }
-.btn-quiet:hover { border-color: var(--graphite); }
+.btn-quiet:hover { border-color: var(--graphite); background: var(--paper); box-shadow: 0 8px 20px -12px rgba(15, 20, 26, .28); }
 .btn-small { padding: 9px 14px; font-size: 14px; }
 .bar {
 position: sticky; top: 0; z-index: 20;
@@ -102,15 +112,26 @@ font: 700 18px/1 var(--f-display); letter-spacing: .02em; text-decoration: none;
 border: 1.5px solid var(--ink); border-radius: 6px; padding: 6px 7px;
 }
 .nav { display: flex; gap: 28px; margin-left: auto; }
-.nav a { font-size: 15px; color: var(--graphite); text-decoration: none; padding: 6px 0; }
+.nav a { position: relative; font-size: 15px; color: var(--graphite); text-decoration: none; padding: 6px 0; transition: color var(--t-fast); }
+.nav a::after {
+content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px;
+background: var(--graphite); transform: scaleX(0); transform-origin: 100% 50%;
+transition: transform var(--t-ui) var(--ease-out), background-color var(--t-fast);
+}
 .nav a:hover, .nav a.on { color: var(--ink); }
-.nav a.on { box-shadow: inset 0 -2px 0 var(--cobalt); }
+.nav a:hover::after, .nav a.on::after { transform: scaleX(1); transform-origin: 0 50%; }
+.nav a.on::after { background: var(--cobalt); }
 .bar-actions { display: flex; align-items: center; gap: 10px; }
 .theme {
 width: 38px; height: 38px; display: grid; place-items: center;
 background: transparent; color: var(--ink);
 border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
+transition: border-color var(--t-fast), transform var(--t-ui) var(--ease-out);
 }
+.theme:hover { border-color: var(--graphite); }
+.theme:active { transform: scale(.94); transition-duration: .08s; }
+.theme svg { transition: transform var(--t-move) var(--spring-pop); }
+[data-theme="dark"] .theme svg { transform: rotate(180deg); }
 .theme svg { width: 18px; height: 18px; }
 .hero { padding: clamp(40px, 7vw, 88px) 0 0; overflow: hidden; }
 .hero-grid {
@@ -140,10 +161,6 @@ background: var(--paper); border: 1px solid var(--line);
 border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow);
 }
 .screen img { width: 100%; }
-.s1 { width: 80%; top: 0; right: 0; }
-.s2 { width: 72%; left: 0; top: 34%; }
-.s3 { width: 25%; right: 4%; bottom: -4%; border-radius: 18px; border-width: 5px; border-color: #161B22; }
-.s3 img { aspect-ratio: 575 / 860; object-fit: cover; object-position: top; }
 .chrome {
 display: flex; align-items: center; gap: 6px;
 height: 28px; padding: 0 10px;
@@ -151,17 +168,6 @@ background: var(--fog); border-bottom: 1px solid var(--line);
 }
 .chrome i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
 .chrome span { margin-left: 8px; font: 400 11.5px/1 var(--f-mono); color: var(--graphite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ready .hero-copy > * { animation: rise .7s var(--ease) both; }
-.ready .hero-copy > :nth-child(2) { animation-delay: .06s; }
-.ready .hero-copy > :nth-child(3) { animation-delay: .12s; }
-.ready .hero-copy > :nth-child(4) { animation-delay: .18s; }
-.ready .hero-copy > :nth-child(5) { animation-delay: .24s; }
-.ready .hero-copy > :nth-child(6) { animation-delay: .30s; }
-.ready .s1 { animation: slide .9s var(--ease) .15s both; }
-.ready .s2 { animation: slide .9s var(--ease) .32s both; }
-.ready .s3 { animation: slide .9s var(--ease) .5s both; }
-@keyframes rise { from { transform: translateY(14px); } to { transform: none; } }
-@keyframes slide { from { transform: translateY(36px) scale(.97); } to { transform: none; } }
 .ledger {
 display: grid; grid-template-columns: repeat(3, 1fr);
 margin-top: clamp(48px, 7vw, 84px);
@@ -209,9 +215,11 @@ display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
 display: block; width: 100%; padding: 0; cursor: zoom-in;
 background: var(--paper); border: 1px solid var(--line); border-radius: var(--r);
 overflow: hidden; box-shadow: var(--shadow); color: inherit; font: inherit; text-align: left;
-transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+transition: transform var(--t-move) var(--ease-out), box-shadow var(--t-move) var(--ease-out), border-color var(--t-fast);
 }
-.shot:hover { transform: translateY(-4px); }
+.shot:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--cobalt) 35%, var(--line)); box-shadow: 0 2px 4px rgba(15, 20, 26, .06), 0 24px 48px -18px rgba(15, 20, 26, .32); }
+.shot:active { transform: translateY(-1px) scale(.995); transition-duration: .1s; }
+.shot.phone:hover { border-color: #161B22; }
 .shot img { width: 100%; }
 .case-media.pair { display: grid; grid-template-columns: 1fr; position: relative; }
 .case-media.pair .shot:first-child { width: 88%; }
@@ -290,10 +298,6 @@ border-bottom: 2px solid var(--amber); padding-bottom: 4px; word-break: break-al
 .foot-inner { display: flex; justify-content: space-between; padding: 22px var(--gut); font: 400 12.5px/1 var(--f-mono); color: var(--graphite); }
 .foot a { text-decoration: none; padding: 10px 0; margin: -10px 0; }
 .foot a:hover { color: var(--ink); }
-.js .reveal .shot, .js .reveal .site-img { clip-path: inset(0 0 100% 0 round var(--r)); transition: clip-path 1s var(--ease) .15s, transform .35s var(--ease); }
-.js .reveal.in .shot, .js .reveal.in .site-img { clip-path: inset(0 0 0 0 round var(--r)); }
-.js .reveal .shot.phone { clip-path: inset(0 0 100% 0 round 26px); }
-.js .reveal.in .shot.phone { clip-path: inset(0 0 0 0 round 26px); }
 .viewer {
 width: min(1200px, 94vw); max-height: 92vh; padding: 0;
 border: 1px solid var(--line); border-radius: 12px;
@@ -332,13 +336,9 @@ html { scroll-padding-top: 120px; }
 .contact-list li { flex-direction: column; gap: 2px; }
 .contact-list a { text-align: left; }
 }
-@media (max-width: 460px) {
-.s3 { width: 32%; }
-}
 @media (prefers-reduced-motion: reduce) {
 html { scroll-behavior: auto; }
 *, *::before, *::after { animation: none !important; transition: none !important; }
-.js .reveal .shot, .js .reveal .site-img { clip-path: none !important; }
 }
 
 
@@ -452,35 +452,25 @@ html { scroll-behavior: auto; }
 .vs-subcover { view-transition-name: s-subcover; }
 .vs-clinicqueue { view-transition-name: s-clinicqueue; }
 
-/* 2. Hero entrance: name rises line by line, then the screens arrive */
-.name .ln { display: block; overflow: hidden; padding-bottom: .04em; }
-.name .ln > span { display: block; }
-.ready .name .ln > span { animation: line-up .9s cubic-bezier(.2, .8, .2, 1) both; }
-.ready .name .ln:nth-child(2) > span { animation-delay: .08s; }
-@keyframes line-up { from { transform: translateY(105%); } to { transform: none; } }
-.screens { --px: 0; --py: 0; perspective: 1400px; }
-.screen { transition: translate .6s cubic-bezier(.2, .8, .2, 1); }
-.s1 { translate: calc(var(--px) * 10px) calc(var(--py) * 8px); }
-.s2 { translate: calc(var(--px) * -16px) calc(var(--py) * -10px); }
-.s3 { translate: calc(var(--px) * 24px) calc(var(--py) * 16px); }
-
 /* project cards: titles are links, case-study CTA is a real button */
-.case h3 a { text-decoration: none; color: inherit; }
+.case h3 a { text-decoration: none; color: inherit; transition: color var(--t-fast); }
 .case h3 a:hover { color: var(--cobalt); }
 .btn-case { margin-top: 18px; }
-.btn-case .arr { transition: transform .25s var(--ease); }
+.btn-case .arr { transition: transform var(--t-ui) var(--ease-out); }
 .btn-case:hover .arr { transform: translateX(4px); }
 .case .links { margin-top: 0; }
 
 /* 3. Diagrams draw themselves */
-.js .diagram.reveal .d-line { stroke-dasharray: 260; stroke-dashoffset: 260; }
-.js .diagram.reveal.in .d-line { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(.4, 0, .2, 1) .35s; }
-.js .diagram.reveal rect { opacity: 0; transform: translateY(8px); transform-box: fill-box; }
-.js .diagram.reveal.in rect { opacity: 1; transform: none; transition: opacity .5s var(--ease), transform .5s var(--ease); }
-.js .diagram.reveal text { opacity: 0; }
-.js .diagram.reveal.in text { opacity: 1; transition: opacity .5s var(--ease) .15s; }
-.js .diagram.reveal .d-arrow { opacity: 0; }
-.js .diagram.reveal.in .d-arrow { opacity: 1; transition: opacity .3s 1.2s; }
+@media (prefers-reduced-motion: no-preference) {
+.io .diagram.reveal .d-line { stroke-dasharray: 260; stroke-dashoffset: 260; }
+.io .diagram.reveal.in .d-line { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s var(--ease-io) .3s; }
+.io .diagram.reveal rect { opacity: 0; transform: translateY(8px); transform-box: fill-box; }
+.io .diagram.reveal.in rect { opacity: 1; transform: none; transition: opacity .5s var(--ease-out), transform .7s var(--spring); }
+.io .diagram.reveal text { opacity: 0; }
+.io .diagram.reveal.in text { opacity: 1; transition: opacity .5s var(--ease-out) .15s; }
+.io .diagram.reveal .d-arrow { opacity: 0; }
+.io .diagram.reveal.in .d-arrow { opacity: 1; transition: opacity .3s 1.2s; }
+}
 
 /* 4. Reading progress on case pages (scroll-driven, no JS) */
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--cobalt); transform-origin: 0 50%; transform: scaleX(0); z-index: 30; }
@@ -491,45 +481,140 @@ html { scroll-behavior: auto; }
 
 @media (prefers-reduced-motion: reduce) {
 @view-transition { navigation: none; }
-.screens { --px: 0 !important; --py: 0 !important; }
-.js .diagram.reveal .d-line { stroke-dasharray: none; stroke-dashoffset: 0; }
-.js .diagram.reveal rect, .js .diagram.reveal text, .js .diagram.reveal .d-arrow { opacity: 1; transform: none; }
 .progress { display: none; }
 }
 /* case CTA must beat the generic .links a rule (0,1,1) */
 .links .btn-case { display: inline-flex; padding: 12px 20px; color: var(--cobalt-ink); text-decoration: none; }
 .links .btn-case:hover { text-decoration: none; }
 
+
 /* ================= Hero portrait composition ================= */
-.screens { --sy: 0; }
-.s1 { width: 64%; left: 0; right: auto; top: 22%; z-index: 1; }
+/* Back: a terminal with Masna3's real test result. Middle: portrait. Front: project count card. */
+.term { width: 64%; left: 0; top: 22%; z-index: 1; background: #0D1117; border-color: #263040; container-type: inline-size; }
+.term .chrome { background: #151B23; border-bottom-color: #263040; }
+.term .chrome i { background: #263040; }
+.term .chrome span { color: #8E98A4; }
+.term-body {
+  margin: 0; aspect-ratio: 1440 / 969; overflow: hidden;
+  padding: 5cqi 5.5cqi; font: 400 clamp(9px, 2.85cqi, 12px)/1.75 var(--f-mono); color: #8E98A4;
+  white-space: pre-wrap; word-break: break-word;
+}
+.term-body code { font: inherit; }
+.term-body .tl { display: block; }
+.term-body b { font-weight: 500; }
+.term-body .tc { color: #5C6672; }
+.term-body .tk, .term-body .tp { color: #7B93FF; }
+.term-body .tcmd { color: #E8ECF1; }
+.term-body .tok { color: #E8ECF1; font-weight: 500; }
+.term-body .tok b { color: #0D1117; background: #7B93FF; padding: 0 .35em; border-radius: 3px; }
+.tcur { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; background: #E8ECF1; opacity: .7; }
 .portrait {
   position: absolute; margin: 0; z-index: 2;
   width: 54%; right: 9%; top: 0;
   border-radius: 16px; overflow: hidden; background: #2349b4;
   box-shadow: 0 2px 4px rgba(15, 20, 26, .08), 0 28px 60px -22px rgba(15, 20, 26, .45);
-  translate: calc(var(--px) * -8px) calc(var(--py) * -6px + var(--sy) * -30px);
-  transition: translate .6s cubic-bezier(.2, .8, .2, 1);
 }
 .portrait img { width: 100%; }
-.s3 { width: 22%; right: 0; bottom: 0; z-index: 3; }
-.s1 { translate: calc(var(--px) * 14px) calc(var(--py) * 10px + var(--sy) * 40px); }
-.s3 { translate: calc(var(--px) * 26px) calc(var(--py) * 18px + var(--sy) * -70px); }
-
-/* entrance: portrait unveils from the bottom while the photo settles */
-.ready .portrait { animation: unveil 1.1s cubic-bezier(.2, .8, .2, 1) .15s both; }
-.ready .portrait img { animation: settle 1.4s cubic-bezier(.2, .8, .2, 1) .15s both; }
-@keyframes unveil { from { clip-path: inset(100% 0 0 0 round 16px); } to { clip-path: inset(0 0 0 0 round 16px); } }
-@keyframes settle { from { transform: scale(1.14); } to { transform: none; } }
-.ready .s1 { animation: slide .9s var(--ease) .45s both; }
-.ready .s3 { animation: slide .9s var(--ease) .65s both; }
+.count {
+  position: absolute; z-index: 3; margin: 0; right: 0; bottom: 6%;
+  display: grid; gap: 2px; min-width: 32%; padding: 16px 18px 15px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+}
+.count-n { font: 700 clamp(40px, 4.6vw, 58px)/.9 var(--f-display); letter-spacing: -.02em; color: var(--cobalt); font-variant-numeric: tabular-nums; }
+.count-l { margin-top: 6px; font: 600 15px/1.25 var(--f-body); color: var(--ink); }
+.count-s { font: 400 12px/1.4 var(--f-mono); color: var(--graphite); }
+/* depth: script.js writes the `translate` property per layer (lerped in rAF);
+   entrance keyframes use `transform`, so the two never fight. */
 
 /* mobile: the composition hides, a portrait card sits above the name */
 .avatar { display: none; }
 @media (max-width: 720px) {
   .avatar { display: block; width: 112px; height: 140px; object-fit: cover; border-radius: 14px; margin-bottom: 22px; background: #2349b4; }
-  .ready .avatar { animation: unveil 1s cubic-bezier(.2, .8, .2, 1) both; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .screens { --sy: 0 !important; }
+
+/* ================= Living background: "system at work" ================= */
+/* One fixed, full-viewport decorative canvas injected by script.js behind all content.
+   z-index -1 paints it above the page background and below everything else. */
+.sys-bg {
+  position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease-out);
 }
+.sys-bg.on { opacity: 1; }
+
+/* ================= Motion language =================
+   Enter: ease-out or a critically-damped spring, 0.7-0.9 s, staggered 50-70 ms.
+   UI feedback: 160 ms colour, 280 ms movement, 80 ms press.
+   Everything below runs only when motion is allowed; with no JS the page is static and complete. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme svg { transform: rotate(180deg); } }
+
+.site-name span { display: inline-block; transition: transform var(--t-ui) var(--ease-out); }
+.site:hover .site-name span { transform: translate(2px, -2px); }
+.site-img { transition: box-shadow var(--t-move) var(--ease-out), border-color var(--t-fast); }
+.site:hover .site-img { border-color: color-mix(in srgb, var(--cobalt) 35%, var(--line)); }
+.next a { transition: border-color var(--t-fast), transform var(--t-ui) var(--ease-out); }
+.next a:hover { transform: translateY(-2px); }
+.links a, .more-list a, .certs li a, .back, .toc a, .foot a, .contact-list a, .big-mail {
+  transition: color var(--t-fast), text-decoration-color var(--t-fast), text-underline-offset var(--t-ui) var(--ease-out);
+}
+.links a, .more-list a, .certs li a, .back {
+  text-decoration-line: underline; text-decoration-color: transparent;
+  text-decoration-thickness: 1px; text-underline-offset: 6px;
+}
+.links a:hover, .more-list a:hover, .certs li a:hover, .back:hover { text-decoration-color: currentColor; text-underline-offset: 3px; }
+.back span { display: inline-block; transition: transform var(--t-ui) var(--ease-out); }
+.back:hover span { transform: translateX(-3px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero entrance: the name rises out of a mask, the copy follows, then the composition assembles. */
+  .js .name .ln { display: block; clip-path: inset(-.4em -.3em -.08em -.3em); }
+  .js .name .ln > span { display: block; animation: line-up var(--t-enter) var(--spring) both, fade-in .5s var(--ease-out) both; }
+  .js .name .ln:nth-child(2) > span { animation-delay: .07s; }
+  .js .hero-copy > :not(.name):not(.avatar) { animation: rise .8s var(--ease-out) var(--d, 0s) both, fade-in .6s var(--ease-out) var(--d, 0s) both; }
+  .js .hero-copy > .name-ar { --d: .12s; }
+  .js .hero-copy > .title-line { --d: .16s; }
+  .js .hero-copy > .lede { --d: .2s; }
+  .js .hero-copy > .role-line { --d: .24s; }
+  .js .hero-copy > .cta { --d: .28s; }
+  .js .hero-copy > .status { --d: .32s; }
+  .js .avatar { animation: pop .8s var(--spring) both, fade-in .5s var(--ease-out) both; }
+  .js .portrait { animation: open 1s var(--ease-out) .1s both, fade-in .6s var(--ease-out) .1s both; }
+  .js .portrait img { animation: settle 1.6s var(--ease-out) .1s both; }
+  .js .term { animation: from-left .9s var(--spring) .3s both, fade-in .6s var(--ease-out) .3s both; }
+  .js .count { animation: from-below .9s var(--spring-pop) .45s both, fade-in .5s var(--ease-out) .45s both; }
+  /* terminal plays once: lines appear in order, commands type out */
+  .js .term .tl { animation: fade-in .35s var(--ease-out) var(--d, .6s) both; }
+  .js .term .tcmd { animation: type .5s steps(18, end) var(--d) both; }
+  .js .term .tl:nth-child(2) { --d: .72s; }
+  .js .term .tl:nth-child(3) { --d: .84s; }
+  .js .term .tl:nth-child(5) { --d: 1.05s; }
+  .js .term .tl:nth-child(6) { --d: 1.7s; }
+  .js .term .tl:nth-child(7) { --d: 1.8s; }
+  .js .term .tl:nth-child(8) { --d: 2.1s; }
+  .js .term .tl:nth-child(9) { --d: 2.7s; }
+  .js .term .tl:nth-child(10) { --d: 2.85s; }
+  .js .tcur { animation: blink 1s steps(1, end) 2.9s 6; }
+
+  /* Scroll reveals: sections fade up once; screenshots wipe open top-down. */
+  .io .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease-out), transform .9s var(--ease-out); }
+  .io .reveal.in { opacity: 1; transform: none; }
+  .io .reveal .shot, .io .reveal .site-img {
+    clip-path: inset(-60px -60px 100% -60px);
+    transition: clip-path 1.1s var(--ease-out) .12s, transform var(--t-move) var(--ease-out), box-shadow var(--t-move) var(--ease-out), border-color var(--t-fast);
+  }
+  .io .reveal.in .shot, .io .reveal.in .site-img { clip-path: inset(-60px); }
+  .io .reveal .case-media > .shot + .shot, .io .reveal .site-grid li + li .site-img { transition-delay: .26s, 0s, 0s, 0s; }
+  .io .reveal .site-grid li:nth-child(3) .site-img { transition-delay: .4s, 0s, 0s, 0s; }
+  .io .timeline > li.reveal:nth-child(2) { transition-delay: .06s; }
+  .io .timeline > li.reveal:nth-child(3) { transition-delay: .12s; }
+}
+@keyframes line-up { from { transform: translateY(100%); } }
+@keyframes rise { from { transform: translateY(14px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes pop { from { transform: scale(.94); } }
+@keyframes open { from { clip-path: inset(7% 7% 7% 7% round 22px); } to { clip-path: inset(0 round 16px); } }
+@keyframes settle { from { transform: scale(1.1); } }
+@keyframes from-left { from { transform: translateX(-32px); } }
+@keyframes from-below { from { transform: translateY(48px); } }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes blink { 50% { opacity: 0; } }
+@media print { .io .reveal { opacity: 1; transform: none; } .sys-bg { display: none; } }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://kimoo193.github.io/portfolio/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/masna3-dashboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/subcover-today.webp</image:loc></image:image>
+    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/clinic-en.webp</image:loc></image:image>
+    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/crm-landing.webp</image:loc></image:image>
+  </url>
+</urlset>

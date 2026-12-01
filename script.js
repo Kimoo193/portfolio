@@ -22,7 +22,7 @@ themeBtn.addEventListener('click', () => {
 const bar = document.querySelector('.bar');
 const onScroll = () => bar.classList.toggle('scrolled', scrollY > 8);
 addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+requestAnimationFrame(onScroll);
 
 // Scroll reveal.
 const reveals = document.querySelectorAll('.reveal');

@@ -443,7 +443,7 @@ html { scroll-behavior: auto; }
           <a class="btn" href="#work">See the projects</a>
           <a class="btn btn-quiet" href="mailto:Kareemmoursy75432@gmail.com">Email me</a>
         </div>
-        <p class="status"><span class="dot" aria-hidden="true"></span>Available now · open to roles in KSA, the Gulf and remote</p>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Open to roles in KSA, the Gulf and remote · 30-day notice</p>
       </div>
 
       <div class="screens" aria-hidden="true">
@@ -457,8 +457,8 @@ html { scroll-behavior: auto; }
       <dl class="ledger">
         <div><dt>In production</dt><dd>Masna3 · SubCover · 3 business websites</dd></div>
         <div><dt>Clients in</dt><dd>Egypt · Saudi Arabia · Kuwait</dd></div>
-        <div><dt>Masna3 test suite</dt><dd>265 automated tests</dd></div>
-        <div><dt>Interfaces</dt><dd>Arabic (RTL) and English</dd></div>
+        <div><dt>Based in</dt><dd>Cairo · ready to relocate</dd></div>
+        <div><dt>Languages</dt><dd>Arabic and English</dd></div>
       </dl>
     </div>
   </section>
@@ -468,7 +468,7 @@ html { scroll-behavior: auto; }
     <div class="wrap">
       <header class="sec-head">
         <h2 id="work-h">Selected work</h2>
-        <p>Strongest first. Each project says what I was responsible for, not only what the product does. Click a screenshot to enlarge it.</p>
+        <p>Systems running for real businesses, and what I did on each one.</p>
       </header>
 
       <!-- Masna3 -->
@@ -477,12 +477,12 @@ html { scroll-behavior: auto; }
           <p class="meta"><span>3A client project</span><span>Sep 2026 – present</span><span class="live">In production</span></p>
           <h3>Masna3 <span lang="ar" dir="rtl">مصنع</span></h3>
           <p class="what">ERP for a garment factory in Egypt: production, inventory, payroll and accounting in one system, replacing the factory's Excel sheets.</p>
-          <p class="role"><b>My role:</b> sole engineer, from on-site requirements with the owner and accountant to deployment and staff training. 670+ commits.</p>
+          <p class="role"><b>My role:</b> sole engineer. I gathered requirements on site with the owner and accountant, built and deployed the system, and trained the staff. 670+ commits.</p>
           <ul class="did">
-            <li>Work orders and production stages, fabric and cut-piece issue and receipt, stock, and contractors and workers with piece rates, attendance, payroll and advances.</li>
-            <li>Double-entry accounting on top of operations: chart of accounts, trial balance, balance sheet, cash flow and an ordered month close that freezes each month's figures.</li>
-            <li>Append-only movement ledger enforced by PostgreSQL roles, with a full audit log of every edit and deletion.</li>
-            <li>265 automated tests (152 integration tests on real PostgreSQL via Testcontainers) and a GitHub Actions pipeline that gates every deploy.</li>
+            <li>Follows each work order through production: fabric and cut pieces issued and received, stock, and workers' piece rates, attendance, payroll and advances. Purchasing and sales too.</li>
+            <li>Accounting built on the same data: double-entry journals, trial balance, balance sheet, cash flow, and a month-end close that locks each month's figures.</li>
+            <li>Stock movements can't be edited or deleted once recorded (enforced by PostgreSQL roles), and every other edit or deletion goes into an audit log.</li>
+            <li>265 automated tests, 152 of them against a real PostgreSQL database (Testcontainers). A release only goes live if they all pass (GitHub Actions).</li>
           </ul>
           <ul class="stack" aria-label="Technologies"><li>.NET 10</li><li>Razor Pages</li><li>EF Core</li><li>PostgreSQL</li><li>Tailwind CSS</li><li>Docker</li><li>GitHub Actions</li></ul>
           <p class="links"><a href="https://github.com/Kimoo193/masna3-case-study" target="_blank" rel="noopener">Read the case study <span aria-hidden="true">→</span></a></p>
@@ -499,11 +499,11 @@ html { scroll-behavior: auto; }
           <p class="meta"><span>3A client project</span><span>Nov 2026 – present</span><span class="live">In production</span></p>
           <h3>SubCover <span lang="ar" dir="rtl">الاحتياط</span></h3>
           <p class="what">Substitute-teacher scheduling for an international school, built as a bilingual product licensed per school.</p>
-          <p class="role"><b>My role:</b> sole engineer. Replaced the school's Excel workbook with a system that can be sold to other schools.</p>
+          <p class="role"><b>My role:</b> sole engineer. I replaced the school's Excel workbook with a product that can be licensed to other schools.</p>
           <ul class="did">
-            <li>A pure, fully tested scheduling engine that assigns substitutes under six hard rules and eight configurable priority tiers, and explains every blocked choice.</li>
-            <li>Early-dismissal swaps, one-day duty releases, Excel timetable import, a printable substitution form and teacher notifications by WhatsApp and email.</li>
-            <li>A separate vendor control plane for schools, subscriptions and licenses, with signed license tokens and two-factor admin sign-in.</li>
+            <li>Picks a substitute automatically using six fixed rules and eight priority levels the school can change, and shows why each ruled-out teacher wasn't chosen. The engine is fully covered by tests.</li>
+            <li>Handles early-dismissal swaps and one-day duty releases, imports the timetable from Excel, prints the substitution form, and notifies teachers by WhatsApp and email.</li>
+            <li>A separate admin app where the vendor manages schools, subscriptions and licenses, with signed license keys and two-factor sign-in.</li>
           </ul>
           <ul class="stack" aria-label="Technologies"><li>.NET 10</li><li>Blazor Server</li><li>MudBlazor</li><li>EF Core</li><li>PostgreSQL</li><li>QuestPDF</li><li>bUnit</li><li>FsCheck</li></ul>
         </div>
@@ -518,11 +518,11 @@ html { scroll-behavior: auto; }
           <p class="meta"><span>SaaS product</span><span>2026</span></p>
           <h3>ClinicQueue <span lang="ar" dir="rtl">طابور العيادة</span></h3>
           <p class="what">Multi-tenant SaaS for clinic queues. Patients book and follow their live position from home, so the waiting room stays empty.</p>
-          <p class="role"><b>My role:</b> designed and built the backend and the React app, with five role-based areas: patient, reception, doctor, owner and admin.</p>
+          <p class="role"><b>My role:</b> I designed and built the backend and the React app, with separate areas for patients, reception, doctors, clinic owners and admins.</p>
           <ul class="did">
-            <li>Modular monolith with real-time queue updates over SignalR and background jobs in Hangfire and Redis.</li>
+            <li>Queue positions update live on every screen (SignalR), and scheduled work runs as background jobs (Hangfire, Redis). Built as a modular monolith.</li>
             <li>Found and fixed four critical row-level security issues that could have exposed one clinic's data to another.</li>
-            <li>140+ unit and integration tests on Testcontainers, plus load tests and CI.</li>
+            <li>140+ unit and integration tests (Testcontainers), load tests, and CI on every change.</li>
           </ul>
           <ul class="stack" aria-label="Technologies"><li>ASP.NET Core 10</li><li>PostgreSQL 16</li><li>Redis</li><li>SignalR</li><li>Hangfire</li><li>React 19</li><li>TypeScript</li></ul>
           <p class="links"><a href="https://github.com/Kimoo193/ClinicQueue" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a></p>
@@ -539,9 +539,9 @@ html { scroll-behavior: auto; }
           <p class="meta"><span>SaaS product</span><span>2026</span><span class="live">Live demo</span></p>
           <h3>Bliss CRM</h3>
           <p class="what">Multi-tenant CRM for marketing agencies, with a Kanban sales pipeline, follow-ups and team performance.</p>
-          <p class="role"><b>My role:</b> built the API and the bilingual React frontend, and deployed the sales demo.</p>
+          <p class="role"><b>My role:</b> I built the API and the bilingual React frontend, and deployed the live demo.</p>
           <ul class="did">
-            <li>REST API of 30 endpoints with tenant isolation through PostgreSQL row-level security; all 13 end-to-end scenarios pass.</li>
+            <li>A 30-endpoint REST API where each agency only ever sees its own data (PostgreSQL row-level security). All 13 end-to-end test scenarios pass.</li>
             <li>Arabic and English React frontend: dashboard, client records, pipeline settings and user management.</li>
           </ul>
           <ul class="stack" aria-label="Technologies"><li>ASP.NET Core 10</li><li>PostgreSQL 16</li><li>React 19</li><li>TypeScript</li><li>Zustand</li><li>Cloudflare Workers</li></ul>
@@ -557,7 +557,7 @@ html { scroll-behavior: auto; }
       <article class="sites reveal">
         <div class="sites-head">
           <h3>Business websites</h3>
-          <p>Arabic and bilingual sites for real companies, each on the client's own domain and hosting: WhatsApp ordering, local SEO with structured data, WebP images, strict CSP and security headers.</p>
+          <p>Arabic and bilingual sites for real companies, hosted on each client's own domain. Customers order through WhatsApp, the sites are built to rank in local search, and they load fast and ship with strict security headers.</p>
         </div>
         <ul class="site-grid">
           <li>
@@ -586,7 +586,7 @@ html { scroll-behavior: auto; }
 
       <!-- More builds -->
       <div class="more reveal">
-        <h3>More builds</h3>
+        <h3>Other projects</h3>
         <ul class="more-list">
           <li><span class="m-name">VideoDownloader API</span><span class="m-what">Media download API for YouTube, TikTok, Instagram and others, from 2160p to MP3, with device-fingerprint JWT auth.</span><span class="m-stack">ASP.NET Core 9 · SQLite · yt-dlp</span><a href="https://github.com/Kimoo193/VideoDownloader" target="_blank" rel="noopener" aria-label="VideoDownloader API on GitHub">GitHub</a></li>
           <li><span class="m-name">Karam Stock</span><span class="m-what">Android inventory app: barcode and text scanning with ML Kit, offline SQLite, Excel import and export, three Firebase roles.</span><span class="m-stack">Flutter · Firebase · SQLite</span><a href="https://github.com/Kimoo193/INVENTORY_APP" target="_blank" rel="noopener" aria-label="Karam Stock on GitHub">GitHub</a></li>
@@ -674,7 +674,7 @@ html { scroll-behavior: auto; }
     <div class="wrap contact-grid">
       <div>
         <h2 id="contact-h">Hiring for a .NET or full-stack role?</h2>
-        <p>I'm based in Cairo and ready to relocate to Saudi Arabia or the Gulf. Notice period: 30 days.</p>
+        <p>I'm based in Cairo and ready to relocate to Saudi Arabia or elsewhere in the Gulf. Notice period: 30 days.</p>
         <a class="big-mail" href="mailto:Kareemmoursy75432@gmail.com">Kareemmoursy75432@gmail.com</a>
       </div>
       <ul class="contact-list">

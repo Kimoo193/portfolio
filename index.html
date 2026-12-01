@@ -1,574 +1,319 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kareem Mohamed — Software Engineer & Cloud Developer</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kareem Mohamed: Software Engineer (.NET, Full Stack, Flutter)</title>
+<meta name="description" content="Software engineer who builds complete business systems: a garment factory ERP, a school substitution system, a clinic queue SaaS, a CRM and websites for clients in Egypt, Saudi Arabia and Kuwait.">
+<meta property="og:title" content="Kareem Mohamed, Software Engineer">
+<meta property="og:description" content="ERP, multi-tenant SaaS, CRM, websites and mobile apps. C#, ASP.NET Core, React, Flutter, PostgreSQL, SQL Server, AWS.">
+<meta property="og:image" content="https://kimoo193.github.io/portfolio/assets/work/masna3-dashboard.webp">
+<meta name="theme-color" content="#EEF1F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1117" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Apply the saved theme before first paint to avoid a flash.
+  (function () {
+    document.documentElement.classList.add('js');
+    var t = localStorage.getItem('theme');
+    if (t) document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 </head>
 <body>
+<a class="skip" href="#work">Skip to projects</a>
 
-    <!-- Animated background -->
-    <div class="bg-grid"></div>
-    <div class="bg-blobs"></div>
-    <div class="cursor-glow" id="cursorGlow"></div>
+<header class="bar" id="top">
+  <div class="wrap bar-inner">
+    <a class="mark" href="#top" aria-label="Kareem Mohamed, back to top">KM</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="btn btn-small" href="assets/Kareem_Mohamed_CV.pdf" download>Download CV</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18V3Z" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
 
-    <header id="header">
-        <nav class="container">
-            <div class="logo">
-                <a href="#home"><span class="logo-bracket">&lt;</span>KM<span class="logo-bracket">/&gt;</span></a>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li>
-                    <button id="theme-toggle" aria-label="Toggle Dark Mode">
-                        <i class="fas fa-moon"></i>
-                    </button>
-                </li>
-            </ul>
-            <div class="hamburger">
-                <span></span><span></span><span></span>
-            </div>
-        </nav>
-    </header>
-
-    <main>
-        <!-- Hero Section -->
-        <section id="home" class="hero">
-            <div class="container hero-inner">
-                <div class="hero-label">
-                    <span class="dot"></span> Available for work
-                </div>
-                <h1 class="hero-name">
-                    <span class="line">Kareem</span>
-                    <span class="line accent">Mohamed</span>
-                </h1>
-                <div class="hero-roles">
-                    <span class="role-chip"><i class="fas fa-code"></i> ASP.NET Core</span>
-                    <span class="role-chip"><i class="fab fa-aws"></i> AWS Cloud</span>
-                    <span class="role-chip"><i class="fas fa-mobile-alt"></i> Flutter</span>
-                </div>
-                <p class="hero-sub">Software Engineer & Cloud Developer crafting production-ready backends, mobile apps, and cloud infrastructure — security-first, always.</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">
-                        <span>View My Work</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                    <a href="mailto:Kareemmoursy75432@gmail.com" class="btn btn-ghost">
-                        <span>Hire Me</span>
-                    </a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-num">14</span>
-                        <span class="stat-label">Projects Built</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat">
-                        <span class="stat-num">2</span>
-                        <span class="stat-label">AWS Certs</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat">
-                        <span class="stat-num">B.Sc.</span>
-                        <span class="stat-label">Systems Eng.</span>
-                    </div>
-                </div>
-            </div>
-            <div class="scroll-hint">
-                <i class="fas fa-chevron-down"></i>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="about">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">01 / About</span>
-                    <h2 class="section-title">Who I Am</h2>
-                </div>
-                <div class="about-grid">
-                    <div class="about-text">
-                        <p>I'm a Software Engineer from Egypt, currently based in Saudi Arabia, and fresh out of Al-Azhar University with a B.Sc. in Systems & Computers Engineering (Very Good with Honors, July 2025).</p>
-                        <p>My work lives at the intersection of backend architecture, cloud infrastructure, and mobile — I build things that are production-ready from day one, with a security-first mindset.</p>
-                        <p>Whether it's an ASP.NET Core API deployed on Railway, a Flutter app backed by Firebase, or an AWS architecture leveraging Lambda & DynamoDB — I focus on solving real architectural problems, not just surface bugs.</p>
-                        <div class="about-links">
-                            <a href="https://github.com/Kimoo193" target="_blank" class="social-link">
-                                <i class="fab fa-github"></i> GitHub
-                            </a>
-                            <a href="https://www.linkedin.com/in/kareem-mohamed-swe/" target="_blank" class="social-link">
-                                <i class="fab fa-linkedin"></i> LinkedIn
-                            </a>
-                        </div>
-                    </div>
-                    <div class="skills-panel">
-                        <div class="skill-group">
-                            <h4><i class="fas fa-server"></i> Backend</h4>
-                            <div class="skill-chips">
-                                <span>ASP.NET Core</span>
-                                <span>C#</span>
-                                <span>EF Core</span>
-                                <span>REST APIs</span>
-                                <span>Node.js</span>
-                                <span>NestJS</span>
-                                <span>SignalR</span>
-                                <span>JWT Auth</span>
-                            </div>
-                        </div>
-                        <div class="skill-group">
-                            <h4><i class="fab fa-aws"></i> Cloud & DevOps</h4>
-                            <div class="skill-chips">
-                                <span>AWS EC2</span>
-                                <span>S3</span>
-                                <span>Lambda</span>
-                                <span>RDS</span>
-                                <span>VPC</span>
-                                <span>CloudFormation</span>
-                                <span>Route 53</span>
-                                <span>DynamoDB</span>
-                                <span>Docker</span>
-                                <span>Cloudflare</span>
-                                <span>Render</span>
-                            </div>
-                        </div>
-                        <div class="skill-group">
-                            <h4><i class="fas fa-mobile-alt"></i> Mobile</h4>
-                            <div class="skill-chips">
-                                <span>Flutter</span>
-                                <span>Dart</span>
-                                <span>Firebase</span>
-                                <span>Hive</span>
-                                <span>WebRTC</span>
-                            </div>
-                        </div>
-                        <div class="skill-group">
-                            <h4><i class="fas fa-database"></i> Database</h4>
-                            <div class="skill-chips">
-                                <span>SQL Server</span>
-                                <span>PostgreSQL</span>
-                                <span>MySQL</span>
-                                <span>Redis</span>
-                                <span>SQLite</span>
-                                <span>Firestore</span>
-                                <span>DynamoDB</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Certifications Strip -->
-        <section class="certs-strip">
-            <div class="container">
-                <div class="certs-grid">
-                    <a href="https://credly.com/go/MmWfqmIl" target="_blank" class="cert-card">
-                        <i class="fab fa-aws"></i>
-                        <div>
-                            <span class="cert-name">AWS Cloud Architecting</span>
-                            <span class="cert-date">Mar 2026 · 60hr</span>
-                        </div>
-                    </a>
-                    <a href="https://credly.com/go/Rq7MM5vT" target="_blank" class="cert-card">
-                        <i class="fab fa-aws"></i>
-                        <div>
-                            <span class="cert-name">AWS Cloud Foundations</span>
-                            <span class="cert-date">Feb 2026 · 20hr</span>
-                        </div>
-                    </a>
-                    <div class="cert-card">
-                        <i class="fab fa-js"></i>
-                        <div>
-                            <span class="cert-name">JavaScript — Frontend Masters</span>
-                            <span class="cert-date">Dec 2024</span>
-                        </div>
-                    </div>
-                    <div class="cert-card">
-                        <i class="fas fa-graduation-cap"></i>
-                        <div>
-                            <span class="cert-name">DEPI .NET Web Development</span>
-                            <span class="cert-date">Apr 2024</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience Section -->
-        <section id="experience" class="experience">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">02 / Experience</span>
-                    <h2 class="section-title">Background</h2>
-                </div>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-marker">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-line"></div>
-                        </div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3>B.Sc. Systems & Computers Engineering</h3>
-                                <span class="timeline-badge">Education</span>
-                            </div>
-                            <span class="timeline-date"><i class="fas fa-calendar"></i> Jul 2025 · Al-Azhar University, Cairo</span>
-                            <p>Graduated with Very Good with Honors distinction. Graduation project: a full-stack platform built with 4 teammates — Node.js/Express backend, React.js frontend, and Flutter mobile app.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-marker">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-line"></div>
-                        </div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3>AWS Cloud Training — NTI Creativa Innovation Hubs</h3>
-                                <span class="timeline-badge">Training</span>
-                            </div>
-                            <span class="timeline-date"><i class="fas fa-calendar"></i> Jan – Mar 2026 · 120hrs</span>
-                            <p>Covered AWS Foundations, Core Services, Security, Architecting, Cloud Economics, and Solutions Architect Associate content. Completed 9 AWS Academy labs with perfect scores. Assessed at ~85–89% overall AWS competency.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-marker">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-line"></div>
-                        </div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3>DEPI .NET Web Development Bootcamp</h3>
-                                <span class="timeline-badge">Training</span>
-                            </div>
-                            <span class="timeline-date"><i class="fas fa-calendar"></i> 2024 · Cairo</span>
-                            <p>Intensive bootcamp covering C#, ASP.NET MVC, SQL Server, and software engineering principles. Capstone: Airline Booking Website built with ASP.NET MVC.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="projects">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">03 / Projects</span>
-                    <h2 class="section-title">What I've Built</h2>
-                </div>
-                <div class="projects-grid">
-
-                    <div class="project-card featured">
-                        <div class="project-glow"></div>
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-hospital-user"></i></div>
-                            <div class="project-links"></div>
-                        </div>
-                        <div class="project-badge">Featured · New</div>
-                        <h3>ClinicQueue</h3>
-                        <p>Multi-tenant clinic queue platform. Patients book and track their live position, reception handles arrival numbering, urgent cases and day close, and doctors can pause the queue. Modular monolith with real-time SignalR updates, Hangfire jobs, and integration tests on Testcontainers.</p>
-                        <div class="project-tech">
-                            <span>ASP.NET Core 10</span>
-                            <span>PostgreSQL</span>
-                            <span>Redis</span>
-                            <span>SignalR</span>
-                            <span>React 19</span>
-                            <span>Docker</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-utensils"></i></div>
-                            <div class="project-links"></div>
-                        </div>
-                        <div class="project-badge">New</div>
-                        <h3>ServeFlow POS</h3>
-                        <p>Multi-tenant POS for restaurants, cafes and cloud kitchens. Tenants are isolated by PostgreSQL Row-Level Security. Covers the full order lifecycle, a live kitchen display (KDS) over SignalR, cashier billing and receipts, and a manager console for menus, floors, staff and permissions.</p>
-                        <div class="project-tech">
-                            <span>.NET</span>
-                            <span>Clean Architecture</span>
-                            <span>PostgreSQL RLS</span>
-                            <span>SignalR</span>
-                            <span>Angular</span>
-                            <span>JWT</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-graduation-cap"></i></div>
-                            <div class="project-links"></div>
-                        </div>
-                        <div class="project-badge">New</div>
-                        <h3>Irtaqi LMS</h3>
-                        <p>Arabic RTL learning platform built on one core that serves schools, universities, training centers and solo teachers. A single user account can belong to several institutions. Tenant isolation runs through AsyncLocalStorage and a Prisma client extension, with JWT in HttpOnly cookies.</p>
-                        <div class="project-tech">
-                            <span>NestJS</span>
-                            <span>TypeScript</span>
-                            <span>Prisma</span>
-                            <span>MySQL</span>
-                            <span>React + Vite</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-industry"></i></div>
-                            <div class="project-links">
-                                <a href="https://masna3.onrender.com" target="_blank" rel="noopener" title="Live Site"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="https://github.com/Kimoo193/masna3" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-badge">Live on Render</div>
-                        <h3>Masna3</h3>
-                        <p>Production and contractor accounts system for a garment factory in Egypt. Append-only movement ledger, weekly settlement, Arabic RTL.</p>
-                        <div class="project-tech">
-                            <span>.NET 10</span>
-                            <span>PostgreSQL</span>
-                            <span>Render</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-download"></i></div>
-                            <div class="project-links">
-                                <a href="https://videodownloader-production-d6c2.up.railway.app" target="_blank" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="https://github.com/Kimoo193/VideoDownloader" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-badge">Live on Railway</div>
-                        <h3>Video Downloader API</h3>
-                        <p>Production-ready ASP.NET Core 9 backend with SHA256 device fingerprinting, JWT auth, and support for YouTube, TikTok, Instagram, Facebook, SoundCloud & Spotify. Serves CDN links for quality-selected downloads (2160p down to MP3).</p>
-                        <div class="project-tech">
-                            <span>ASP.NET Core 9</span>
-                            <span>C#</span>
-                            <span>SQLite</span>
-                            <span>JWT</span>
-                            <span>yt-dlp</span>
-                            <span>Railway</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-users"></i></div>
-                            <div class="project-links">
-                                <a href="https://crm-frontend.kamos75432.workers.dev" target="_blank" rel="noopener" title="Live Site"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="https://github.com/Kimoo193/CRM" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-badge">Live on Cloudflare</div>
-                        <h3>Bliss CRM</h3>
-                        <p>Customer relationship management app with a separate backend and a frontend served from Cloudflare Workers.</p>
-                        <div class="project-tech">
-                            <span>CRM</span>
-                            <span>Cloudflare Workers</span>
-                            <span>REST API</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-motorcycle"></i></div>
-                            <div class="project-links">
-                                <a href="https://deliverykw.com" target="_blank" rel="noopener" title="Live Site"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="https://github.com/Kimoo193/delivery.kw" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-badge">Live on Cloudflare</div>
-                        <h3><a href="https://deliverykw.com/" target="_blank" rel="noopener">Delivery.KW — Delivery service in Kuwait</a></h3>
-                        <p class="project-url"><a href="https://deliverykw.com/" target="_blank" rel="noopener">deliverykw.com</a></p>
-                        <p>Arabic RTL landing page for a 24-hour delivery courier service in Kuwait. WhatsApp ordering, strict CSP and security headers, WebP images, and Kuwait-focused SEO (structured data, sitemap). Hosted on Cloudflare Pages.</p>
-                        <div class="project-tech">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                            <span>Cloudflare Pages</span>
-                            <span>SEO</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-truck-fast"></i></div>
-                            <div class="project-links">
-                                <a href="https://kiaandelivery.com" target="_blank" rel="noopener" title="Live Site"><i class="fas fa-external-link-alt"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-badge">Live on Cloudflare</div>
-                        <h3><a href="https://kiaandelivery.com/" target="_blank" rel="noopener">Kiaan Delivery</a></h3>
-                        <p class="project-url"><a href="https://kiaandelivery.com/" target="_blank" rel="noopener">kiaandelivery.com</a></p>
-                        <p>Client website for a delivery company: an Arabic RTL static site with an SEO article page, WebP images, a sitemap and manifest, and security headers. A Python build script generates the pages. Hosted on Cloudflare Pages.</p>
-                        <div class="project-tech">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>Python</span>
-                            <span>Cloudflare Pages</span>
-                            <span>SEO</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-phone-volume"></i></div>
-                            <div class="project-links"></div>
-                        </div>
-                        <h3>AL Moursy Call</h3>
-                        <p>Free, self-hosted family voice and video calling app. It uses one WebRTC engine with two signaling paths: local Wi-Fi and a remote VPS. Built to run on low-end Android phones, with no third-party accounts and no subscriptions.</p>
-                        <div class="project-tech">
-                            <span>Flutter</span>
-                            <span>WebRTC</span>
-                            <span>Docker</span>
-                            <span>Nginx</span>
-                            <span>VPS</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-circle-down"></i></div>
-                            <div class="project-links"></div>
-                        </div>
-                        <h3>VidSave Offline</h3>
-                        <p>Flutter video downloader that runs with no backend. Downloads happen on-device with a local SQLite history, notifications, guest Instagram access, and automatic daily yt-dlp updates. Includes a small admin dashboard.</p>
-                        <div class="project-tech">
-                            <span>Flutter</span>
-                            <span>Dart</span>
-                            <span>SQLite</span>
-                            <span>yt-dlp</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-boxes"></i></div>
-                            <div class="project-links">
-                                <a href="https://github.com/Kimoo193" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                        <h3>Karam Stock</h3>
-                        <p>Flutter Android inventory management app with offline-first architecture. Features Firebase Auth + Firestore, Hive local storage, role-based access (SuperAdmin/Admin/User), multi-tenant support, Excel import/export, and custom image cropping.</p>
-                        <div class="project-tech">
-                            <span>Flutter</span>
-                            <span>Dart</span>
-                            <span>Firebase</span>
-                            <span>Hive</span>
-                            <span>Excel</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-wifi"></i></div>
-                            <div class="project-links"></div>
-                        </div>
-                        <h3>LinkTag</h3>
-                        <p>NFC sharing app: write any URL (like a portfolio page) to an NFC tag, and anyone can tap it to open the link without installing an app. Has a QR code fallback, local-only storage and favorites.</p>
-                        <div class="project-tech">
-                            <span>Flutter</span>
-                            <span>NFC</span>
-                            <span>QR</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-terminal"></i></div>
-                            <div class="project-links"></div>
-                        </div>
-                        <h3>rtlpty</h3>
-                        <p>Node.js PTY proxy that reorders and shapes Arabic and other RTL text for interactive terminal apps in terminals without bidi support, such as Warp, while keeping the wrapped app interactive. Built to make Claude Code readable in Arabic.</p>
-                        <div class="project-tech">
-                            <span>Node.js</span>
-                            <span>PTY</span>
-                            <span>Unicode Bidi</span>
-                            <span>CLI</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-plane"></i></div>
-                            <div class="project-links">
-                                <a href="https://github.com/Kimoo193/AirLine-Booking-Site" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                        <h3>Airline Booking Website</h3>
-                        <p>Full-stack ASP.NET MVC web application for flight booking, built as a capstone project. Includes user authentication, flight search, seat selection, and booking management.</p>
-                        <div class="project-tech">
-                            <span>ASP.NET MVC</span>
-                            <span>C#</span>
-                            <span>SQL Server</span>
-                            <span>Bootstrap</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="contact">
-            <div class="container">
-                <div class="contact-inner">
-                    <div class="section-header left">
-                        <span class="section-tag">04 / Contact</span>
-                        <h2 class="section-title">Let's Talk</h2>
-                    </div>
-                    <p class="contact-sub">I'm actively seeking new opportunities as a .NET Developer or Software Engineer. If you have a role that fits, I'd love to hear from you.</p>
-                    <div class="contact-grid">
-                        <a href="mailto:Kareemmoursy75432@gmail.com" class="contact-card primary">
-                            <i class="fas fa-envelope"></i>
-                            <div>
-                                <span class="contact-label">Email</span>
-                                <span class="contact-value">Kareemmoursy75432@gmail.com</span>
-                            </div>
-                        </a>
-                        <a href="https://www.linkedin.com/in/kareem-mohamed-swe/" target="_blank" class="contact-card">
-                            <i class="fab fa-linkedin"></i>
-                            <div>
-                                <span class="contact-label">LinkedIn</span>
-                                <span class="contact-value">kareem-mohamed-swe</span>
-                            </div>
-                        </a>
-                        <a href="https://github.com/Kimoo193" target="_blank" class="contact-card">
-                            <i class="fab fa-github"></i>
-                            <div>
-                                <span class="contact-label">GitHub</span>
-                                <span class="contact-value">github.com/Kimoo193</span>
-                            </div>
-                        </a>
-                        <div class="contact-card">
-                            <i class="fas fa-phone"></i>
-                            <div>
-                                <span class="contact-label">Phone</span>
-                                <span class="contact-value">+20 106 358 2529</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <div class="footer-inner">
-                <span class="logo-small"><span class="logo-bracket">&lt;</span>KM<span class="logo-bracket">/&gt;</span></span>
-                <p>&copy; 2026 Kareem Mohamed. Built with HTML, CSS & JS.</p>
-                <div class="footer-links">
-                    <a href="https://github.com/Kimoo193" target="_blank"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/kareem-mohamed-swe/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                </div>
-            </div>
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Open to roles in KSA, the Gulf and remote</p>
+        <h1 class="name">Kareem Mohamed</h1>
+        <p class="name-ar" lang="ar" dir="rtl">كريم محمد</p>
+        <p class="lede">I build the software a business runs on: a factory's production and payroll, a school's daily substitutions, a clinic's patient queue. I take each system from the first meeting with the owner to deployment and staff training.</p>
+        <p class="role-line">Software Engineer · C# / ASP.NET Core · React · Flutter · AWS</p>
+        <div class="cta">
+          <a class="btn" href="#work">See the projects</a>
+          <a class="btn btn-quiet" href="mailto:Kareemmoursy75432@gmail.com">Email me</a>
         </div>
-    </footer>
+      </div>
 
-    <script src="script.js"></script>
+      <div class="screens" aria-hidden="true">
+        <figure class="screen s1"><div class="chrome"><i></i><i></i><i></i><span>masna3 · dashboard</span></div><img src="assets/work/masna3-dashboard.webp" alt="" width="1366" height="900" fetchpriority="high"></figure>
+        <figure class="screen s2"><div class="chrome"><i></i><i></i><i></i><span>subcover · today</span></div><img src="assets/work/subcover-today.webp" alt="" width="1400" height="900"></figure>
+        <figure class="screen s3 phone"><img src="assets/work/clinic-en.webp" alt="" width="575" height="1000"></figure>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <dl class="ledger">
+        <div><dt>In production</dt><dd>Masna3 · SubCover · 3 business websites</dd></div>
+        <div><dt>Clients in</dt><dd>Egypt · Saudi Arabia · Kuwait</dd></div>
+        <div><dt>Masna3 test suite</dt><dd>265 automated tests</dd></div>
+        <div><dt>Interfaces</dt><dd>Arabic (RTL) and English</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="work" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="work-h">Selected work</h2>
+        <p>Strongest first. Each project says what I was responsible for, not only what the product does. Click a screenshot to enlarge it.</p>
+      </header>
+
+      <!-- Masna3 -->
+      <article class="case reveal">
+        <div class="case-text">
+          <p class="meta"><span>3A client project</span><span>Sep 2026 – present</span><span class="live">In production</span></p>
+          <h3>Masna3 <span lang="ar" dir="rtl">مصنع</span></h3>
+          <p class="what">ERP for a garment factory in Egypt: production, inventory, payroll and accounting in one system, replacing the factory's Excel sheets.</p>
+          <p class="role"><b>My role:</b> sole engineer, from on-site requirements with the owner and accountant to deployment and staff training. 670+ commits.</p>
+          <ul class="did">
+            <li>Work orders and production stages, fabric and cut-piece issue and receipt, stock, and contractors and workers with piece rates, attendance, payroll and advances.</li>
+            <li>Double-entry accounting on top of operations: chart of accounts, trial balance, balance sheet, cash flow and an ordered month close that freezes each month's figures.</li>
+            <li>Append-only movement ledger enforced by PostgreSQL roles, with a full audit log of every edit and deletion.</li>
+            <li>265 automated tests (152 integration tests on real PostgreSQL via Testcontainers) and a GitHub Actions pipeline that gates every deploy.</li>
+          </ul>
+          <ul class="stack" aria-label="Technologies"><li>.NET 10</li><li>Razor Pages</li><li>EF Core</li><li>PostgreSQL</li><li>Tailwind CSS</li><li>Docker</li><li>GitHub Actions</li></ul>
+          <p class="links"><a href="https://github.com/Kimoo193/masna3-case-study" target="_blank" rel="noopener">Read the case study <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="case-media pair">
+          <button class="shot" type="button" data-full="assets/work/masna3-dashboard.webp" data-caption="Masna3: factory dashboard (Arabic, right to left)"><span class="chrome"><i></i><i></i><i></i><span>Dashboard</span></span><img src="assets/work/masna3-dashboard.webp" alt="Masna3 dashboard in Arabic with open work orders, pieces at contractors, monthly results and a sidebar for production, purchasing, materials, sales, workers and accounts" width="1366" height="900" loading="lazy"></button>
+          <button class="shot" type="button" data-full="assets/work/masna3-sales.webp" data-caption="Masna3: sales invoices"><span class="chrome"><i></i><i></i><i></i><span>Sales</span></span><img src="assets/work/masna3-sales.webp" alt="Masna3 sales screen with invoice search and filters" width="1366" height="900" loading="lazy"></button>
+        </div>
+      </article>
+
+      <!-- SubCover -->
+      <article class="case flip reveal">
+        <div class="case-text">
+          <p class="meta"><span>3A client project</span><span>Nov 2026 – present</span><span class="live">In production</span></p>
+          <h3>SubCover <span lang="ar" dir="rtl">الاحتياط</span></h3>
+          <p class="what">Substitute-teacher scheduling for an international school, built as a bilingual product licensed per school.</p>
+          <p class="role"><b>My role:</b> sole engineer. Replaced the school's Excel workbook with a system that can be sold to other schools.</p>
+          <ul class="did">
+            <li>A pure, fully tested scheduling engine that assigns substitutes under six hard rules and eight configurable priority tiers, and explains every blocked choice.</li>
+            <li>Early-dismissal swaps, one-day duty releases, Excel timetable import, a printable substitution form and teacher notifications by WhatsApp and email.</li>
+            <li>A separate vendor control plane for schools, subscriptions and licenses, with signed license tokens and two-factor admin sign-in.</li>
+          </ul>
+          <ul class="stack" aria-label="Technologies"><li>.NET 10</li><li>Blazor Server</li><li>MudBlazor</li><li>EF Core</li><li>PostgreSQL</li><li>QuestPDF</li><li>bUnit</li><li>FsCheck</li></ul>
+        </div>
+        <div class="case-media">
+          <button class="shot" type="button" data-full="assets/work/subcover-today.webp" data-caption="SubCover: today's absences and automatic substitute assignment (demo data)"><span class="chrome"><i></i><i></i><i></i><span>Today</span></span><img src="assets/work/subcover-today.webp" alt="SubCover today screen in Arabic: absent teachers, periods covered by substitutes, and WhatsApp notification buttons" width="1400" height="900" loading="lazy"></button>
+        </div>
+      </article>
+
+      <!-- ClinicQueue -->
+      <article class="case reveal">
+        <div class="case-text">
+          <p class="meta"><span>SaaS product</span><span>2026</span></p>
+          <h3>ClinicQueue <span lang="ar" dir="rtl">طابور العيادة</span></h3>
+          <p class="what">Multi-tenant SaaS for clinic queues. Patients book and follow their live position from home, so the waiting room stays empty.</p>
+          <p class="role"><b>My role:</b> designed and built the backend and the React app, with five role-based areas: patient, reception, doctor, owner and admin.</p>
+          <ul class="did">
+            <li>Modular monolith with real-time queue updates over SignalR and background jobs in Hangfire and Redis.</li>
+            <li>Found and fixed four critical row-level security issues that could have exposed one clinic's data to another.</li>
+            <li>140+ unit and integration tests on Testcontainers, plus load tests and CI.</li>
+          </ul>
+          <ul class="stack" aria-label="Technologies"><li>ASP.NET Core 10</li><li>PostgreSQL 16</li><li>Redis</li><li>SignalR</li><li>Hangfire</li><li>React 19</li><li>TypeScript</li></ul>
+          <p class="links"><a href="https://github.com/Kimoo193/ClinicQueue" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="case-media phones">
+          <button class="shot phone" type="button" data-full="assets/work/clinic-en.webp" data-caption="ClinicQueue: patient queue screen in English"><img src="assets/work/clinic-en.webp" alt="Patient screen in English: temporary number 42, 7 patients ahead, wait at home" width="575" height="1000" loading="lazy"></button>
+          <button class="shot phone" type="button" data-full="assets/work/clinic-ar.webp" data-caption="ClinicQueue: the same screen in Arabic"><img src="assets/work/clinic-ar.webp" alt="The same patient screen in Arabic, right to left" width="575" height="1000" loading="lazy"></button>
+        </div>
+      </article>
+
+      <!-- Bliss CRM -->
+      <article class="case flip reveal">
+        <div class="case-text">
+          <p class="meta"><span>SaaS product</span><span>2026</span><span class="live">Live demo</span></p>
+          <h3>Bliss CRM</h3>
+          <p class="what">Multi-tenant CRM for marketing agencies, with a Kanban sales pipeline, follow-ups and team performance.</p>
+          <p class="role"><b>My role:</b> built the API and the bilingual React frontend, and deployed the sales demo.</p>
+          <ul class="did">
+            <li>REST API of 30 endpoints with tenant isolation through PostgreSQL row-level security; all 13 end-to-end scenarios pass.</li>
+            <li>Arabic and English React frontend: dashboard, client records, pipeline settings and user management.</li>
+          </ul>
+          <ul class="stack" aria-label="Technologies"><li>ASP.NET Core 10</li><li>PostgreSQL 16</li><li>React 19</li><li>TypeScript</li><li>Zustand</li><li>Cloudflare Workers</li></ul>
+          <p class="links"><a href="https://crm-frontend.kamos75432.workers.dev" target="_blank" rel="noopener">Open the live demo <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="case-media crm">
+          <button class="shot" type="button" data-full="assets/work/crm-landing.webp" data-caption="Bliss CRM: product landing page"><span class="chrome"><i></i><i></i><i></i><span>Landing page</span></span><img src="assets/work/crm-landing.webp" alt="Bliss CRM landing page with a Kanban pipeline preview" width="1440" height="900" loading="lazy"></button>
+          <button class="shot tall" type="button" data-full="assets/work/crm-dashboard.webp" data-caption="Bliss CRM: dashboard with clients by stage, follow-ups and team performance"><img src="assets/work/crm-dashboard.webp" alt="Bliss CRM dashboard with a donut chart of clients by stage and overdue follow-ups" width="753" height="1040" loading="lazy"></button>
+        </div>
+      </article>
+
+      <!-- Websites -->
+      <article class="sites reveal">
+        <div class="sites-head">
+          <h3>Business websites</h3>
+          <p>Arabic and bilingual sites for real companies, each on the client's own domain and hosting: WhatsApp ordering, local SEO with structured data, WebP images, strict CSP and security headers.</p>
+        </div>
+        <ul class="site-grid">
+          <li>
+            <a class="site" href="https://deliverykw.com" target="_blank" rel="noopener">
+              <span class="site-img"><img src="assets/work/deliverykw.webp" alt="Delivery.KW home page in Arabic" width="1440" height="900" loading="lazy"></span>
+              <span class="site-name">Delivery.KW <span aria-hidden="true">↗</span></span>
+              <span class="site-sub">24-hour courier, Kuwait · deliverykw.com</span>
+            </a>
+          </li>
+          <li>
+            <a class="site" href="https://kiaandelivery.com" target="_blank" rel="noopener">
+              <span class="site-img"><img src="assets/work/kiaan.webp" alt="Kiaan Delivery home page in Arabic" width="1440" height="900" loading="lazy"></span>
+              <span class="site-name">Kiaan Delivery <span aria-hidden="true">↗</span></span>
+              <span class="site-sub">Delivery company, Kuwait · kiaandelivery.com</span>
+            </a>
+          </li>
+          <li>
+            <a class="site" href="https://3asolutions.org" target="_blank" rel="noopener">
+              <span class="site-img"><img src="assets/work/3a.webp" alt="3A Technology Solution home page" width="1440" height="900" loading="lazy"></span>
+              <span class="site-name">3A Technology Solution <span aria-hidden="true">↗</span></span>
+              <span class="site-sub">Electromechanical contractor, Egypt · 3asolutions.org</span>
+            </a>
+          </li>
+        </ul>
+      </article>
+
+      <!-- More builds -->
+      <div class="more reveal">
+        <h3>More builds</h3>
+        <ul class="more-list">
+          <li><span class="m-name">VideoDownloader API</span><span class="m-what">Media download API for YouTube, TikTok, Instagram and others, from 2160p to MP3, with device-fingerprint JWT auth.</span><span class="m-stack">ASP.NET Core 9 · SQLite · yt-dlp</span><a href="https://github.com/Kimoo193/VideoDownloader" target="_blank" rel="noopener" aria-label="VideoDownloader API on GitHub">GitHub</a></li>
+          <li><span class="m-name">Karam Stock</span><span class="m-what">Android inventory app: barcode and text scanning with ML Kit, offline SQLite, Excel import and export, three Firebase roles.</span><span class="m-stack">Flutter · Firebase · SQLite</span><a href="https://github.com/Kimoo193/INVENTORY_APP" target="_blank" rel="noopener" aria-label="Karam Stock on GitHub">GitHub</a></li>
+          <li><span class="m-name">AL Moursy Call</span><span class="m-what">Self-hosted family voice and video calls with local Wi-Fi and VPS signaling, built for low-end Android phones.</span><span class="m-stack">Flutter · WebRTC · Docker · Nginx</span><span class="m-none">Private repo</span></li>
+          <li><span class="m-name">VidSave Offline</span><span class="m-what">Video downloader that runs fully on the device, with history, notifications and daily yt-dlp updates.</span><span class="m-stack">Flutter · SQLite</span><span class="m-none">Private repo</span></li>
+          <li><span class="m-name">LinkTag</span><span class="m-what">Writes links to NFC tags so anyone can tap to open them, with a QR code fallback.</span><span class="m-stack">Flutter · NFC</span><span class="m-none">Private repo</span></li>
+          <li><span class="m-name">rtlpty</span><span class="m-what">Terminal proxy that reorders and shapes Arabic so command-line tools are readable in terminals without bidi support.</span><span class="m-stack">Node.js · PTY</span><span class="m-none">Private repo</span></li>
+          <li><span class="m-name">Airline Booking</span><span class="m-what">Flight search, seat selection and bookings. DEPI capstone.</span><span class="m-stack">ASP.NET MVC · SQL Server</span><a href="https://github.com/Kimoo193/AirLine-Booking-Site" target="_blank" rel="noopener" aria-label="Airline Booking on GitHub">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="exp" id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <header class="sec-head"><h2 id="exp-h">Experience</h2></header>
+      <ol class="timeline">
+        <li class="reveal">
+          <p class="when">Mar 2026 – present</p>
+          <div>
+            <h3>Software Engineer and Cloud Developer</h3>
+            <p class="where">3A Technology Solution · Cairo, Egypt</p>
+            <ul class="did">
+              <li>Sole software engineer: build the company's client and internal systems end to end, from on-site requirements to deployment, staff training and support.</li>
+              <li>Delivered Masna3 (factory ERP) and SubCover (school substitution and licensing).</li>
+              <li>Built the bilingual company website and product demos, and run the company's domains, business email and hosting.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="reveal">
+          <p class="when">2024 – present</p>
+          <div>
+            <h3>Freelance Software Engineer</h3>
+            <p class="where">Remote · clients in Egypt, Saudi Arabia and Kuwait</p>
+            <ul class="did">
+              <li>E-learning platform with protected video streaming (HLS with AES-128), dynamic watermarking and Cloudflare R2; wrote the requirements specification and architecture decision records first.</li>
+              <li>Multi-branch ERP for a vehicle accessories company: geofenced attendance, work orders and invoicing across web and Flutter apps.</li>
+              <li>Business websites for delivery companies in Kuwait.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="reveal">
+          <p class="when">Jul 2025</p>
+          <div>
+            <h3>B.Sc. Systems and Computers Engineering</h3>
+            <p class="where">Al-Azhar University · Very Good with Honors</p>
+            <ul class="did"><li>Graduation project: led backend development in a five-person team, building REST APIs for a React web client and a Flutter app.</li></ul>
+          </div>
+        </li>
+      </ol>
+
+      <div class="certs reveal">
+        <h3>Certifications</h3>
+        <ul>
+          <li><a href="https://credly.com/go/MmWfqmIl" target="_blank" rel="noopener">AWS Academy Cloud Architecting</a><span>60 h · Mar 2026</span></li>
+          <li><a href="https://credly.com/go/Rq7MM5vT" target="_blank" rel="noopener">AWS Academy Cloud Foundations</a><span>20 h · Feb 2026</span></li>
+          <li><span class="c-name">Cloud Services Management and Operation, NTI</span><span>120 h · Jan – Mar 2026</span></li>
+          <li><span class="c-name">JavaScript: From First Steps to Professional, Frontend Masters</span><span>Dec 2024</span></li>
+          <li><span class="c-name">.NET Web Development Bootcamp, DEPI</span><span>Apr 2024</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="skills" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <header class="sec-head"><h2 id="skills-h">Skills</h2></header>
+      <dl class="skill-list reveal">
+        <div><dt>Backend</dt><dd>C#, ASP.NET Core (.NET 6 – 10), Web API, Minimal APIs, Razor Pages, Blazor, ASP.NET MVC, EF Core, LINQ, SignalR, Hangfire, Identity, Node.js, NestJS, Prisma</dd></div>
+        <div><dt>Frontend</dt><dd>React, TypeScript, JavaScript, Angular, Tailwind CSS, Vite, Zustand, MudBlazor, Arabic (RTL) and English interfaces</dd></div>
+        <div><dt>Mobile</dt><dd>Flutter, Dart, Firebase (Auth, Firestore), Hive, SQLite, WebRTC, NFC, Google ML Kit</dd></div>
+        <div><dt>Data</dt><dd>SQL Server, PostgreSQL, MySQL, SQLite, Redis, Firestore, row-level security, EF Core migrations</dd></div>
+        <div><dt>Cloud and DevOps</dt><dd>AWS (EC2, S3, RDS, Lambda, VPC, IAM, CloudWatch), Docker, Nginx, GitHub Actions, Cloudflare (Pages, Workers, R2), Render, Railway, Linux VPS</dd></div>
+        <div><dt>Testing</dt><dd>xUnit, Testcontainers, bUnit, FsCheck, integration and load testing</dd></div>
+        <div><dt>Architecture</dt><dd>Clean Architecture, modular monolith, multi-tenant SaaS, append-only ledgers, double-entry accounting, JWT with refresh-token rotation, RBAC, two-factor auth, audit logging</dd></div>
+        <div><dt>Languages</dt><dd>Arabic (native), English (professional working proficiency)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 id="contact-h">Hiring for a .NET or full-stack role?</h2>
+        <p>I'm based in Cairo and ready to relocate to Saudi Arabia or the Gulf. Notice period: 30 days.</p>
+        <a class="big-mail" href="mailto:Kareemmoursy75432@gmail.com">Kareemmoursy75432@gmail.com</a>
+      </div>
+      <ul class="contact-list">
+        <li><span>Phone / WhatsApp</span><a href="tel:+201063582529">+20 106 358 2529</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/kareem-mohamed-swe/" target="_blank" rel="noopener">kareem-mohamed-swe</a></li>
+        <li><span>GitHub</span><a href="https://github.com/Kimoo193" target="_blank" rel="noopener">Kimoo193</a></li>
+        <li><span>CV</span><a href="assets/Kareem_Mohamed_CV.pdf" download>Download PDF (3 pages)</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 Kareem Mohamed</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Screenshot viewer">
+  <form method="dialog"><button class="close">Close</button></form>
+  <img id="viewer-img" alt="">
+  <p id="viewer-cap"></p>
+</dialog>
+
+<script src="script.js"></script>
 </body>
 </html>

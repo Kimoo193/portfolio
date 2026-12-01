@@ -1,111 +1,65 @@
-// script.js — Kareem Mohamed Portfolio
+// Kareem Mohamed — portfolio
+const root = document.documentElement;
+root.classList.add('js');
+requestAnimationFrame(() => root.classList.add('ready'));
 
-// ── Cursor Glow ──
-const cursorGlow = document.getElementById('cursorGlow');
-document.addEventListener('mousemove', (e) => {
-    cursorGlow.style.left = e.clientX + 'px';
-    cursorGlow.style.top = e.clientY + 'px';
+// Theme: follows the OS until the visitor picks one.
+const themeBtn = document.getElementById('theme');
+const isDark = () =>
+  root.dataset.theme ? root.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+const labelTheme = () =>
+  themeBtn.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme');
+labelTheme();
+themeBtn.addEventListener('click', () => {
+  const next = isDark() ? 'light' : 'dark';
+  root.dataset.theme = next;
+  localStorage.setItem('theme', next);
+  labelTheme();
 });
 
-// ── Mobile Menu Toggle ──
-const hamburger = document.querySelector('.hamburger');
-const navLinks = document.querySelector('.nav-links');
+// Top bar border once the page scrolls.
+const bar = document.querySelector('.bar');
+const onScroll = () => bar.classList.toggle('scrolled', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    navLinks.classList.toggle('active');
-});
-
-document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        navLinks.classList.remove('active');
+// Scroll reveal.
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     });
-});
-
-// ── Theme Toggle ──
-const themeToggleBtn = document.getElementById('theme-toggle');
-const themeIcon = themeToggleBtn.querySelector('i');
-
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme) {
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    updateIcon(savedTheme);
-} else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-    document.documentElement.setAttribute('data-theme', 'light');
-    updateIcon('light');
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  reveals.forEach((el) => io.observe(el));
+} else {
+  reveals.forEach((el) => el.classList.add('in'));
 }
 
-themeToggleBtn.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme');
-    const next = current === 'light' ? null : 'light';
-    if (next) {
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-    } else {
-        document.documentElement.removeAttribute('data-theme');
-        localStorage.removeItem('theme');
-    }
-    updateIcon(next || 'dark');
+// Highlight the nav link of the section in view.
+const links = [...document.querySelectorAll('.nav a')];
+const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
+const navIo = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach((s) => s && navIo.observe(s));
+
+// Screenshot viewer.
+const viewer = document.getElementById('viewer');
+const vImg = document.getElementById('viewer-img');
+const vCap = document.getElementById('viewer-cap');
+document.querySelectorAll('.shot').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const img = btn.querySelector('img');
+    vImg.src = btn.dataset.full;
+    vImg.alt = img.alt;
+    vCap.textContent = btn.dataset.caption || '';
+    viewer.classList.toggle('narrow', img.naturalHeight > img.naturalWidth);
+    viewer.showModal();
+  });
 });
-
-function updateIcon(theme) {
-    if (theme === 'light') {
-        themeIcon.classList.remove('fa-moon');
-        themeIcon.classList.add('fa-sun');
-    } else {
-        themeIcon.classList.remove('fa-sun');
-        themeIcon.classList.add('fa-moon');
-    }
-}
-
-// ── Smooth Scroll ──
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            const offset = 80;
-            const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-            window.scrollTo({ top, behavior: 'smooth' });
-        }
-    });
-});
-
-// ── Scroll Fade-in Animations ──
-const fadeEls = document.querySelectorAll(
-    '.project-card, .timeline-content, .cert-card, .contact-card, .skill-group, .about-text p, .hero-stats'
-);
-fadeEls.forEach(el => el.classList.add('fade-up'));
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-            setTimeout(() => {
-                entry.target.classList.add('visible');
-            }, 80);
-            observer.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.1 });
-
-fadeEls.forEach(el => observer.observe(el));
-
-// ── Active nav link on scroll ──
-const sections = document.querySelectorAll('section[id]');
-window.addEventListener('scroll', () => {
-    const scrollY = window.pageYOffset + 100;
-    sections.forEach(section => {
-        const top = section.offsetTop;
-        const height = section.offsetHeight;
-        const id = section.getAttribute('id');
-        const navLink = document.querySelector(`.nav-links a[href="#${id}"]`);
-        if (navLink) {
-            if (scrollY >= top && scrollY < top + height) {
-                navLink.style.color = 'var(--text)';
-            } else {
-                navLink.style.color = '';
-            }
-        }
-    });
-});
+viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });

@@ -51,6 +51,7 @@ def page(slug, title, ar, desc, impact, facts, hero, sections, prev, nxt):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 <header class="bar" id="top">
   <div class="wrap bar-inner">
     <a class="mark" href="./" aria-label="KM, Kareem Mohamed, home">KM</a>
@@ -69,10 +70,10 @@ def page(slug, title, ar, desc, impact, facts, hero, sections, prev, nxt):
 <main id="main" class="cs">
   <div class="wrap">
     <a class="back" href="./#work"><span aria-hidden="true">←</span> All projects</a>
-    <h1 class="cs-title">{title}{ar_html}</h1>
+    <h1 class="cs-title vt-{slug}">{title}{ar_html}</h1>
     <p class="cs-impact">{impact}</p>
     <dl class="cs-facts">{factsh}</dl>
-    <div class="cs-hero-shot">{shot(*hero, lazy=False)}</div>
+    <div class="cs-hero-shot">{shot(*hero, lazy=False).replace('class="shot', 'class="shot vs-' + slug + '', 1)}</div>
     <div class="cs-body">
       <aside class="toc" aria-label="On this page"><p>On this page</p>{toc}</aside>
       <div>{body}
@@ -121,7 +122,7 @@ def arrow(x1, y1, x2, y2, label=None, lx=None, ly=None, both=False):
     return s
 
 def svg(vb, inner, title, desc):
-    return f'<figure class="diagram"><svg viewBox="{vb}" role="img" aria-labelledby="dt dd"><title id="dt">{title}</title><desc id="dd">{desc}</desc>{ARROW}{inner}</svg><figcaption>{title}</figcaption></figure>'
+    return f'<figure class="diagram reveal"><svg viewBox="{vb}" role="img" aria-labelledby="dt dd"><title id="dt">{title}</title><desc id="dd">{desc}</desc>{ARROW}{inner}</svg><figcaption>{title}</figcaption></figure>'
 
 # ---------------- Masna3 ----------------
 m_svg = svg('0 0 900 470',

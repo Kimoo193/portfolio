@@ -436,3 +436,66 @@ html { scroll-behavior: auto; }
 .decision dl { grid-template-columns: 1fr; gap: 2px; }
 .decision dd { margin-bottom: 8px; }
 }
+
+/* ================= Motion system ================= */
+/* 1. Cross-page transitions: project title and lead screenshot glide into the case page */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .28s var(--ease) both; }
+::view-transition-new(root) { animation: vt-in .42s var(--ease) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
+::view-transition-group(*) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+.vt-masna3 { view-transition-name: t-masna3; }
+.vt-subcover { view-transition-name: t-subcover; }
+.vt-clinicqueue { view-transition-name: t-clinicqueue; }
+.vs-masna3 { view-transition-name: s-masna3; }
+.vs-subcover { view-transition-name: s-subcover; }
+.vs-clinicqueue { view-transition-name: s-clinicqueue; }
+
+/* 2. Hero entrance: name rises line by line, then the screens arrive */
+.name .ln { display: block; overflow: hidden; padding-bottom: .04em; }
+.name .ln > span { display: block; }
+.ready .name .ln > span { animation: line-up .9s cubic-bezier(.2, .8, .2, 1) both; }
+.ready .name .ln:nth-child(2) > span { animation-delay: .08s; }
+@keyframes line-up { from { transform: translateY(105%); } to { transform: none; } }
+.screens { --px: 0; --py: 0; perspective: 1400px; }
+.screen { transition: translate .6s cubic-bezier(.2, .8, .2, 1); }
+.s1 { translate: calc(var(--px) * 10px) calc(var(--py) * 8px); }
+.s2 { translate: calc(var(--px) * -16px) calc(var(--py) * -10px); }
+.s3 { translate: calc(var(--px) * 24px) calc(var(--py) * 16px); }
+
+/* project cards: titles are links, case-study CTA is a real button */
+.case h3 a { text-decoration: none; color: inherit; }
+.case h3 a:hover { color: var(--cobalt); }
+.btn-case { margin-top: 18px; }
+.btn-case .arr { transition: transform .25s var(--ease); }
+.btn-case:hover .arr { transform: translateX(4px); }
+.case .links { margin-top: 0; }
+
+/* 3. Diagrams draw themselves */
+.js .diagram.reveal .d-line { stroke-dasharray: 260; stroke-dashoffset: 260; }
+.js .diagram.reveal.in .d-line { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(.4, 0, .2, 1) .35s; }
+.js .diagram.reveal rect { opacity: 0; transform: translateY(8px); transform-box: fill-box; }
+.js .diagram.reveal.in rect { opacity: 1; transform: none; transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.js .diagram.reveal text { opacity: 0; }
+.js .diagram.reveal.in text { opacity: 1; transition: opacity .5s var(--ease) .15s; }
+.js .diagram.reveal .d-arrow { opacity: 0; }
+.js .diagram.reveal.in .d-arrow { opacity: 1; transition: opacity .3s 1.2s; }
+
+/* 4. Reading progress on case pages (scroll-driven, no JS) */
+.progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--cobalt); transform-origin: 0 50%; transform: scaleX(0); z-index: 30; }
+@supports (animation-timeline: scroll()) {
+.progress { animation: progress linear both; animation-timeline: scroll(root); }
+}
+@keyframes progress { to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+@view-transition { navigation: none; }
+.screens { --px: 0 !important; --py: 0 !important; }
+.js .diagram.reveal .d-line { stroke-dasharray: none; stroke-dashoffset: 0; }
+.js .diagram.reveal rect, .js .diagram.reveal text, .js .diagram.reveal .d-arrow { opacity: 1; transform: none; }
+.progress { display: none; }
+}
+/* case CTA must beat the generic .links a rule (0,1,1) */
+.links .btn-case { display: inline-flex; padding: 12px 20px; color: var(--cobalt-ink); text-decoration: none; }
+.links .btn-case:hover { text-decoration: none; }

@@ -85,7 +85,7 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 class="name">Kareem Mohamed</h1>
+        <h1 class="name"><span class="ln"><span>Kareem </span></span><span class="ln"><span>Mohamed</span></span></h1>
         <p class="name-ar" lang="ar" dir="rtl">كريم محمد</p>
         <p class="title-line">Full-Stack .NET Engineer <span>· 2 years building production systems</span></p>
         <p class="lede">I build the software a business runs on: a factory's production and payroll, a school's daily substitutions, a clinic's patient queue. I take each system from the first meeting with the owner to deployment and staff training.</p>
@@ -121,13 +121,13 @@
     <div class="wrap">
       <header class="sec-head">
         <h2 id="work-h">Selected work</h2>
-        <p>Systems running for real businesses. The first three have full case studies: the problem, the architecture and the decisions behind it.</p>
+        <p>Systems running for real businesses. Masna3, SubCover and ClinicQueue each have a full case study with the problem, the architecture and the decisions behind it.</p>
       </header>
 
       <article class="case reveal">
         <div class="case-text">
           <p class="meta"><span>Client project at 3A</span><span>Sep 2026 – present</span><span class="live">In production</span></p>
-          <h3>Masna3 <span lang="ar" dir="rtl">مصنع</span></h3>
+          <h3 class="vt-masna3"><a href="masna3">Masna3</a> <span lang="ar" dir="rtl">مصنع</span></h3>
           <p class="what">Production and accounts system for a garment factory in Egypt, replacing the factory's Excel sheets.</p>
           <p class="role"><b>My role:</b> sole engineer. I gathered requirements on site with the owner and accountant, built and deployed the system, and trained the staff. 760 commits.</p>
           <ul class="did">
@@ -136,10 +136,10 @@
             <li>Stock movements can't be edited or deleted once recorded (enforced by PostgreSQL roles), and 265 automated tests must pass before any release goes live.</li>
           </ul>
           <ul class="stack" aria-label="Technologies"><li>.NET 10</li><li>Razor Pages</li><li>EF Core</li><li>PostgreSQL</li><li>Docker</li><li>GitHub Actions</li></ul>
-          <p class="links"><a href="masna3">Read the case study <span aria-hidden="true">→</span></a></p>
+          <p class="links"><a class="btn btn-case" href="masna3">View case study <span class="arr" aria-hidden="true">→</span></a></p>
         </div>
         <div class="case-media pair">
-          <button class="shot" type="button" data-full="assets/work/masna3-materials.webp" data-caption="Masna3: materials with unit prices and where each is used (demo account)"><span class="chrome"><i></i><i></i><i></i><span>Materials</span></span><img src="assets/work/masna3-materials.webp" srcset="assets/work/masna3-materials-w480.webp 480w, assets/work/masna3-materials-w800.webp 800w, assets/work/masna3-materials.webp 1440w" sizes="(max-width: 980px) 92vw, 640px" alt="Masna3 materials list in Arabic: fabric and accessory codes, units and unit prices" width="1440" height="969" loading="lazy"></button>
+          <button class="shot vs-masna3" type="button" data-full="assets/work/masna3-materials.webp" data-caption="Masna3: materials with unit prices and where each is used (demo account)"><span class="chrome"><i></i><i></i><i></i><span>Materials</span></span><img src="assets/work/masna3-materials.webp" srcset="assets/work/masna3-materials-w480.webp 480w, assets/work/masna3-materials-w800.webp 800w, assets/work/masna3-materials.webp 1440w" sizes="(max-width: 980px) 92vw, 640px" alt="Masna3 materials list in Arabic: fabric and accessory codes, units and unit prices" width="1440" height="969" loading="lazy"></button>
           <button class="shot" type="button" data-full="assets/work/masna3-trial-balance.webp" data-caption="Masna3: trial balance built from operations (test account)"><span class="chrome"><i></i><i></i><i></i><span>Trial balance</span></span><img src="assets/work/masna3-trial-balance.webp" srcset="assets/work/masna3-trial-balance-w480.webp 480w, assets/work/masna3-trial-balance-w800.webp 800w, assets/work/masna3-trial-balance.webp 1280w" sizes="(max-width: 980px) 92vw, 640px" alt="Masna3 trial balance in Arabic with opening balances, debit and credit movements per account" width="1280" height="800" loading="lazy"></button>
           <p class="shot-note">Demo and test data. Arabic, right to left.</p>
         </div>
@@ -148,7 +148,7 @@
       <article class="case flip reveal">
         <div class="case-text">
           <p class="meta"><span>Client project at 3A</span><span>Nov 2026 – present</span><span>Phase 1 built</span></p>
-          <h3>SubCover <span lang="ar" dir="rtl">الاحتياط</span></h3>
+          <h3 class="vt-subcover"><a href="subcover">SubCover</a> <span lang="ar" dir="rtl">الاحتياط</span></h3>
           <p class="what">Substitute-teacher scheduling for an international school, built as a bilingual product licensed per school.</p>
           <p class="role"><b>My role:</b> sole engineer. I replaced the school's Excel workbook with a product that can be licensed to other schools.</p>
           <ul class="did">
@@ -157,10 +157,10 @@
             <li>A separate admin app where the vendor manages schools, subscriptions and licenses, with cryptographically signed license keys and two-factor sign-in.</li>
           </ul>
           <ul class="stack" aria-label="Technologies"><li>.NET 10</li><li>Blazor Server</li><li>MudBlazor</li><li>EF Core</li><li>SQLite</li><li>PostgreSQL</li><li>FsCheck</li></ul>
-          <p class="links"><a href="subcover">Read the case study <span aria-hidden="true">→</span></a></p>
+          <p class="links"><a class="btn btn-case" href="subcover">View case study <span class="arr" aria-hidden="true">→</span></a></p>
         </div>
         <div class="case-media">
-          <button class="shot" type="button" data-full="assets/work/subcover-today.webp" data-caption="SubCover: today's absences and automatic substitute assignment (demo school)"><span class="chrome"><i></i><i></i><i></i><span>Today</span></span><img src="assets/work/subcover-today.webp" srcset="assets/work/subcover-today-w480.webp 480w, assets/work/subcover-today-w800.webp 800w, assets/work/subcover-today.webp 1400w" sizes="(max-width: 980px) 92vw, 640px" alt="SubCover today screen in Arabic: absent teachers, periods covered by substitutes, and WhatsApp notification buttons" width="1400" height="900" loading="lazy"></button>
+          <button class="shot vs-subcover" type="button" data-full="assets/work/subcover-today.webp" data-caption="SubCover: today's absences and automatic substitute assignment (demo school)"><span class="chrome"><i></i><i></i><i></i><span>Today</span></span><img src="assets/work/subcover-today.webp" srcset="assets/work/subcover-today-w480.webp 480w, assets/work/subcover-today-w800.webp 800w, assets/work/subcover-today.webp 1400w" sizes="(max-width: 980px) 92vw, 640px" alt="SubCover today screen in Arabic: absent teachers, periods covered by substitutes, and WhatsApp notification buttons" width="1400" height="900" loading="lazy"></button>
           <p class="shot-note">Demo school and teachers generated by the app's seed data.</p>
         </div>
       </article>
@@ -168,7 +168,7 @@
       <article class="case reveal">
         <div class="case-text">
           <p class="meta"><span>SaaS product</span><span>2026</span><span>Code on GitHub</span></p>
-          <h3>ClinicQueue <span lang="ar" dir="rtl">طابور العيادة</span></h3>
+          <h3 class="vt-clinicqueue"><a href="clinicqueue">ClinicQueue</a> <span lang="ar" dir="rtl">طابور العيادة</span></h3>
           <p class="what">Multi-tenant SaaS for clinic queues. Patients book and follow how many people are ahead of them from home, so the waiting room stays empty.</p>
           <p class="role"><b>My role:</b> I designed and built the backend and the React app, with separate areas for patients, reception, doctors, clinic owners and admins.</p>
           <ul class="did">
@@ -177,10 +177,10 @@
             <li>140+ unit and integration tests on real PostgreSQL (Testcontainers), k6 load tests, and CI on every change.</li>
           </ul>
           <ul class="stack" aria-label="Technologies"><li>ASP.NET Core 10</li><li>PostgreSQL 16</li><li>Redis</li><li>SignalR</li><li>Hangfire</li><li>React 19</li><li>TypeScript</li></ul>
-          <p class="links"><a href="clinicqueue">Read the case study <span aria-hidden="true">→</span></a></p>
+          <p class="links"><a class="btn btn-case" href="clinicqueue">View case study <span class="arr" aria-hidden="true">→</span></a></p>
         </div>
         <div class="case-media phones">
-          <button class="shot phone" type="button" data-full="assets/work/clinic-en.webp" data-caption="ClinicQueue: patient queue screen in English"><img src="assets/work/clinic-en.webp" srcset="assets/work/clinic-en-w320.webp 320w, assets/work/clinic-en.webp 575w" sizes="(max-width: 980px) 44vw, 270px" alt="Patient screen in English: temporary number 42, 7 patients ahead, wait at home" width="575" height="1000" loading="lazy"></button>
+          <button class="shot phone vs-clinicqueue" type="button" data-full="assets/work/clinic-en.webp" data-caption="ClinicQueue: patient queue screen in English"><img src="assets/work/clinic-en.webp" srcset="assets/work/clinic-en-w320.webp 320w, assets/work/clinic-en.webp 575w" sizes="(max-width: 980px) 44vw, 270px" alt="Patient screen in English: temporary number 42, 7 patients ahead, wait at home" width="575" height="1000" loading="lazy"></button>
           <button class="shot phone" type="button" data-full="assets/work/clinic-ar.webp" data-caption="ClinicQueue: the same screen in Arabic"><img src="assets/work/clinic-ar.webp" srcset="assets/work/clinic-ar-w320.webp 320w, assets/work/clinic-ar.webp 575w" sizes="(max-width: 980px) 44vw, 270px" alt="The same patient screen in Arabic, right to left" width="575" height="1000" loading="lazy"></button>
         </div>
       </article>

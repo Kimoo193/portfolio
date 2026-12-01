@@ -67,3 +67,17 @@ document.querySelectorAll('.shot').forEach((btn) => {
 });
 viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
 }
+
+// Hero depth: screens drift slightly with the pointer (mouse devices, motion allowed).
+const screens = document.querySelector('.screens');
+if (screens && matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+  let raf = 0;
+  addEventListener('pointermove', (e) => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      screens.style.setProperty('--px', ((e.clientX / innerWidth) - 0.5).toFixed(3));
+      screens.style.setProperty('--py', ((e.clientY / innerHeight) - 0.5).toFixed(3));
+    });
+  }, { passive: true });
+}

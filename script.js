@@ -38,7 +38,7 @@ if ('IntersectionObserver' in window) {
 }
 
 // Highlight the nav link of the section in view.
-const links = [...document.querySelectorAll('.nav a')];
+const links = [...document.querySelectorAll('.nav a[href^="#"]')];
 const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
 const navIo = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
@@ -50,6 +50,7 @@ sections.forEach((s) => s && navIo.observe(s));
 
 // Screenshot viewer.
 const viewer = document.getElementById('viewer');
+if (viewer) {
 const vBody = document.getElementById('viewer-body');
 const vCap = document.getElementById('viewer-cap');
 document.querySelectorAll('.shot').forEach((btn) => {
@@ -65,3 +66,4 @@ document.querySelectorAll('.shot').forEach((btn) => {
   });
 });
 viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+}

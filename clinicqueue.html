@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClinicQueue case study | Kareem Mohamed</title>
+<meta name="description" content="Case study: multi-tenant SaaS for clinic queues. ASP.NET Core 10, PostgreSQL row-level security, SignalR, Redis, React 19.">
+<link rel="canonical" href="https://kimoo193.github.io/portfolio/clinicqueue.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kareem Mohamed">
+<meta property="og:url" content="https://kimoo193.github.io/portfolio/clinicqueue.html">
+<meta property="og:title" content="ClinicQueue case study | Kareem Mohamed">
+<meta property="og:description" content="Case study: multi-tenant SaaS for clinic queues. ASP.NET Core 10, PostgreSQL row-level security, SignalR, Redis, React 19.">
+<meta property="og:image" content="https://kimoo193.github.io/portfolio/assets/work/clinic-en.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EEF1F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1117" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/plex-cond-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"ClinicQueue: case study","description":"Case study: multi-tenant SaaS for clinic queues. ASP.NET Core 10, PostgreSQL row-level security, SignalR, Redis, React 19.","url":"https://kimoo193.github.io/portfolio/clinicqueue.html","image":"https://kimoo193.github.io/portfolio/assets/work/clinic-en.webp","author":{"@type":"Person","name":"Kareem Mohamed Morsy","url":"https://kimoo193.github.io/portfolio/"},"dateModified":"2026-12-01"}
+</script>
+<link rel="stylesheet" href="style.css">
+<script>(function(){document.documentElement.classList.add('js');var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="top">
+  <div class="wrap bar-inner">
+    <a class="mark" href="./" aria-label="KM, Kareem Mohamed, home">KM</a>
+    <nav class="nav" aria-label="Site">
+      <a href="./#work">Work</a>
+      <a href="./#how">How I work</a>
+      <a href="./#experience">Experience</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="btn btn-small" href="assets/Kareem_Mohamed_CV.pdf" download>Download CV</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18V3Z" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="cs">
+  <div class="wrap">
+    <a class="back" href="./#work"><span aria-hidden="true">←</span> All projects</a>
+    <h1 class="cs-title">ClinicQueue <span lang="ar" dir="rtl">طابور العيادة</span></h1>
+    <p class="cs-impact">Patients wait hours in crowded clinics because nobody knows when their turn will come. ClinicQueue lets them book and watch how many people are ahead of them from home, and gives each clinic a live, isolated queue it fully controls.</p>
+    <dl class="cs-facts"><div><dt>Role</dt><dd>Designed and built the backend and React app</dd></div><div><dt>Type</dt><dd>SaaS product, multi-tenant</dd></div><div><dt>Timeline</dt><dd>2026</dd></div><div><dt>Status</dt><dd>Working product with demo accounts</dd></div><div><dt>Stack</dt><dd>ASP.NET Core 10, PostgreSQL 16, Redis 7, SignalR, Hangfire, React 19, TypeScript, Docker, Nginx</dd></div><div><dt>Code</dt><dd><a href="https://github.com/Kimoo193/ClinicQueue" target="_blank" rel="noopener">github.com/Kimoo193/ClinicQueue</a></dd></div></dl>
+    <div class="cs-hero-shot"><button class="shot phone" type="button" data-full="assets/work/clinic-en.webp" data-caption="ClinicQueue: patient screen"><img src="assets/work/clinic-en.webp" srcset="assets/work/clinic-en-w320.webp 320w, assets/work/clinic-en.webp 575w" sizes="(max-width: 720px) 80vw, 300px" alt="Patient screen in English: temporary number 42, 7 patients ahead, wait at home" width="575" height="1000" fetchpriority="high"></button></div>
+    <div class="cs-body">
+      <aside class="toc" aria-label="On this page"><p>On this page</p><a href="#problem">The problem</a><a href="#built">What I built</a><a href="#architecture">Architecture</a><a href="#decisions">Key decisions</a><a href="#quality">Quality and operations</a><a href="#screens">Screens</a></aside>
+      <div><section class="cs-section" id="problem" aria-labelledby="problem-h"><h2 id="problem-h">The problem</h2><div class="prose"><p>In many clinics patients arrive early and wait in a full room, because the only way to keep your place is to be there. Reception juggles walk-ins, bookings and urgent cases on paper, and when the doctor is delayed nobody is told.</p></div></section><section class="cs-section" id="built" aria-labelledby="built-h"><h2 id="built-h">What I built</h2><div class="prose"><ul class="did"><li><b>Patients</b> book and see how many people are ahead of them, with clear states: wait at home, head to the clinic now, it's your turn, the clinic is paused.</li><li><b>Reception</b> confirms arrivals and numbers them, inserts urgent cases between regular ones, books for walk-ins and closes the day.</li><li><b>Doctors</b> pause the queue and record visits. <b>Owners</b> manage their clinics; <b>platform admins</b> manage clinics and subscriptions.</li></ul></div></section><section class="cs-section" id="architecture" aria-labelledby="architecture-h"><h2 id="architecture-h">Architecture</h2><div class="prose"><p>A modular monolith in ASP.NET Core 10: domain, application and infrastructure projects behind Minimal APIs, with a SignalR hub for the live queue. Background work runs in a separate Hangfire worker built from the same image.</p></div><figure class="diagram"><svg viewBox="0 0 900 330" role="img" aria-labelledby="dt dd"><title id="dt">ClinicQueue containers: one API and one background worker share PostgreSQL, which enforces clinic isolation, and Redis.</title><desc id="dd">The React app talks to the API through Nginx over HTTPS using cookie authentication with a CSRF token, and receives live queue updates over WebSocket. The ASP.NET Core 10 API is a modular monolith with Minimal APIs and a SignalR hub. A Hangfire worker runs from the same image. Both use PostgreSQL 16, which enforces row-level security per clinic, and Redis 7 as the SignalR backplane.</desc><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs><rect x="20" y="30" width="220" height="112" rx="8" class="d-ext"/><text x="34" y="56" class="d-t">React 19 app</text><text x="34" y="78" class="d-s">patient · reception</text><text x="34" y="97" class="d-s">doctor · owner · admin</text><text x="34" y="116" class="d-s">English / Arabic</text><rect x="290" y="56" width="110" height="60" rx="8" class="d-box"/><text x="304" y="82" class="d-t">Nginx</text><rect x="450" y="20" width="250" height="140" rx="8" class="d-sys"/><text x="464" y="46" class="d-t">ClinicQueue API</text><text x="464" y="68" class="d-s">ASP.NET Core 10</text><text x="464" y="87" class="d-s">modular monolith</text><text x="464" y="106" class="d-s">Minimal APIs + SignalR hub</text><rect x="450" y="210" width="250" height="80" rx="8" class="d-box"/><text x="464" y="236" class="d-t">Hangfire worker</text><text x="464" y="258" class="d-s">same image, jobs only</text><rect x="728" y="8" width="164" height="290" rx="10" class="d-ext"/><text x="742" y="290" class="d-l">shared data</text><rect x="740" y="20" width="140" height="120" rx="8" class="d-db"/><text x="754" y="46" class="d-t">PostgreSQL 16</text><text x="754" y="68" class="d-s">row-level</text><text x="754" y="87" class="d-s">security per</text><text x="754" y="106" class="d-s">clinic</text><rect x="740" y="160" width="140" height="96" rx="8" class="d-db"/><text x="754" y="186" class="d-t">Redis 7</text><text x="754" y="208" class="d-s">SignalR</text><text x="754" y="227" class="d-s">backplane</text><line x1="240" y1="86" x2="288" y2="86" class="d-line" marker-end="url(#ah)"/><text x="20" y="170" class="d-l">HTTPS · cookie auth + CSRF token</text><text x="20" y="188" class="d-l">live queue over WebSocket</text><line x1="400" y1="86" x2="448" y2="86" class="d-line" marker-end="url(#ah)"/><line x1="700" y1="90" x2="726" y2="90" class="d-line" marker-end="url(#ah)"/><line x1="700" y1="250" x2="726" y2="250" class="d-line" marker-end="url(#ah)"/></svg><figcaption>ClinicQueue containers: one API and one background worker share PostgreSQL, which enforces clinic isolation, and Redis.</figcaption></figure></section><section class="cs-section" id="decisions" aria-labelledby="decisions-h"><h2 id="decisions-h">Key decisions</h2><div class="decision"><h3>Show people ahead, not an estimated wait time</h3><dl><dt>Situation</dt><dd>Consultation times vary a lot. An estimated time that turns out wrong makes patients leave home too early or too late, and they stop trusting the app.</dd><dt>Decision</dt><dd>The patient sees a count of people ahead and a plain instruction: wait at home, or head to the clinic now.</dd><dt>Trade-off</dt><dd>Less precise-looking than a countdown, but it is always true.</dd></dl></div><div class="decision"><h3>Enforce clinic isolation in the database</h3><dl><dt>Situation</dt><dd>Many clinics share one database. A single missing filter in one query would show one clinic's patients to another.</dd><dt>Decision</dt><dd>PostgreSQL row-level security policies scope every row to its clinic, on top of the application's own checks. I audited the policies, closed four critical gaps, and added a dedicated set of isolation integration tests.</dd><dt>Trade-off</dt><dd>Migrations and queries need care with the tenant context, and tests have to run on real PostgreSQL to mean anything.</dd></dl></div><div class="decision"><h3>Cookies and a CSRF token instead of tokens in the browser</h3><dl><dt>Situation</dt><dd>Medical booking data deserves more than a token in local storage that any injected script could read.</dd><dt>Decision</dt><dd>Access and refresh tokens live in HttpOnly cookies; every state-changing request must send a header that matches a separate CSRF cookie.</dd><dt>Trade-off</dt><dd>Slightly more work in the React client and for cross-origin setups.</dd></dl></div><div class="decision"><h3>Modular monolith, not microservices</h3><dl><dt>Situation</dt><dd>One developer, one product, and features that share most of their data.</dd><dt>Decision</dt><dd>One deployable API with clear module boundaries, plus one worker process for jobs.</dd><dt>Trade-off</dt><dd>Scaling is all-or-nothing for the API, which is fine at this size, and modules can be split out later if needed.</dd></dl></div></section><section class="cs-section" id="quality" aria-labelledby="quality-h"><h2 id="quality-h">Quality and operations</h2><div class="prose"><ul class="did"><li>140+ unit and integration tests; integration tests run on real PostgreSQL with Testcontainers.</li><li>k6 load tests, a security pass, and a backup and restore drill.</li><li>CI on every change. Docker Compose with Nginx for deployment, with backup and monitoring helpers.</li><li>Written spec, plan and API contracts (GitHub Spec Kit) before the code.</li></ul></div></section><section class="cs-section" id="screens" aria-labelledby="screens-h"><h2 id="screens-h">Screens</h2><div class="gallery"><figure><button class="shot phone" type="button" data-full="assets/work/clinic-ar.webp" data-caption="ClinicQueue: the patient screen in Arabic"><img src="assets/work/clinic-ar.webp" srcset="assets/work/clinic-ar-w320.webp 320w, assets/work/clinic-ar.webp 575w" sizes="(max-width: 720px) 80vw, 300px" alt="Patient screen in Arabic, right to left" width="575" height="1000" loading="lazy"></button><figcaption>The same patient screen in Arabic, right to left.</figcaption></figure></div></section>
+        <section class="cs-section" aria-label="More projects"><h2>More projects</h2><div class="next"><a href="subcover.html"><span>Previous project</span><b>SubCover</b></a><a href="./#work"><span>Back to</span><b>All projects</b></a></div></section>
+      </div>
+    </div>
+  </div>
+  <section class="contact" aria-labelledby="contact-h">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 id="contact-h">Hiring a .NET or full-stack developer?</h2>
+        <p>I'm based in Cairo and ready to relocate to Saudi Arabia or elsewhere in the Gulf. Notice period: 30 days.</p>
+        <a class="big-mail" href="mailto:Kareemmoursy75432@gmail.com">Kareemmoursy75432@gmail.com</a>
+      </div>
+      <ul class="contact-list">
+        <li><span>WhatsApp</span><a href="https://wa.me/201063582529" target="_blank" rel="noopener">+20 106 358 2529</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/kareem-mohamed-swe/" target="_blank" rel="noopener">kareem-mohamed-swe</a></li>
+        <li><span>CV</span><a href="assets/Kareem_Mohamed_CV.pdf" download>Download PDF (3 pages)</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap foot-inner"><span class="colophon">© 2026 Kareem Mohamed</span><a href="#top">Back to top</a></div></footer>
+<dialog class="viewer" id="viewer" aria-label="Screenshot viewer"><form method="dialog"><button class="close">Close</button></form><div id="viewer-body"></div><p id="viewer-cap"></p></dialog>
+<script src="script.js"></script>
+</body>
+</html>

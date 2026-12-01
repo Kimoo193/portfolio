@@ -3,9 +3,26 @@
   <url>
     <loc>https://kimoo193.github.io/portfolio/</loc>
     <lastmod>2026-12-01</lastmod>
-    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/masna3-dashboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/masna3-materials.webp</image:loc></image:image>
     <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/subcover-today.webp</image:loc></image:image>
     <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/clinic-en.webp</image:loc></image:image>
     <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/crm-landing.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kimoo193.github.io/portfolio/masna3.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/masna3-materials.webp</image:loc></image:image>
+    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/masna3-trial-balance.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kimoo193.github.io/portfolio/subcover.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/subcover-today.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://kimoo193.github.io/portfolio/clinicqueue.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/clinic-en.webp</image:loc></image:image>
+    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/clinic-ar.webp</image:loc></image:image>
   </url>
 </urlset>

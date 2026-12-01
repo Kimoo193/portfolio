@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubCover case study | Kareem Mohamed</title>
+<meta name="description" content="Case study: substitute-teacher scheduling for an international school, built as a bilingual product licensed per school. .NET 10, Blazor, signed licenses.">
+<link rel="canonical" href="https://kimoo193.github.io/portfolio/subcover.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kareem Mohamed">
+<meta property="og:url" content="https://kimoo193.github.io/portfolio/subcover.html">
+<meta property="og:title" content="SubCover case study | Kareem Mohamed">
+<meta property="og:description" content="Case study: substitute-teacher scheduling for an international school, built as a bilingual product licensed per school. .NET 10, Blazor, signed licenses.">
+<meta property="og:image" content="https://kimoo193.github.io/portfolio/assets/work/subcover-today.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EEF1F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1117" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/plex-cond-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"SubCover: case study","description":"Case study: substitute-teacher scheduling for an international school, built as a bilingual product licensed per school. .NET 10, Blazor, signed licenses.","url":"https://kimoo193.github.io/portfolio/subcover.html","image":"https://kimoo193.github.io/portfolio/assets/work/subcover-today.webp","author":{"@type":"Person","name":"Kareem Mohamed Morsy","url":"https://kimoo193.github.io/portfolio/"},"dateModified":"2026-12-01"}
+</script>
+<link rel="stylesheet" href="style.css">
+<script>(function(){document.documentElement.classList.add('js');var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="top">
+  <div class="wrap bar-inner">
+    <a class="mark" href="./" aria-label="KM, Kareem Mohamed, home">KM</a>
+    <nav class="nav" aria-label="Site">
+      <a href="./#work">Work</a>
+      <a href="./#how">How I work</a>
+      <a href="./#experience">Experience</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="btn btn-small" href="assets/Kareem_Mohamed_CV.pdf" download>Download CV</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18V3Z" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="cs">
+  <div class="wrap">
+    <a class="back" href="./#work"><span aria-hidden="true">←</span> All projects</a>
+    <h1 class="cs-title">SubCover <span lang="ar" dir="rtl">الاحتياط</span></h1>
+    <p class="cs-impact">Every morning a school has to cover absent teachers' lessons within its rules. I turned the school's Excel workbook into a bilingual product that does it in one click, explains every choice, and can be licensed to other schools.</p>
+    <dl class="cs-facts"><div><dt>Role</dt><dd>Sole engineer: product, design, build, release</dd></div><div><dt>Client</dt><dd>International school, through 3A Technology Solution</dd></div><div><dt>Timeline</dt><dd>Nov 2026 – present</dd></div><div><dt>Status</dt><dd>Phase 1 (web app) built for the first school</dd></div><div><dt>Stack</dt><dd>.NET 10, Blazor Server, MudBlazor, EF Core, SQLite, PostgreSQL, QuestPDF, ClosedXML</dd></div><div><dt>Code</dt><dd>Private client code · walkthrough on request</dd></div></dl>
+    <div class="cs-hero-shot"><button class="shot" type="button" data-full="assets/work/subcover-today.webp" data-caption="SubCover: today's board (demo school)"><span class="chrome"><i></i><i></i><i></i><span>Today</span></span><img src="assets/work/subcover-today.webp" srcset="assets/work/subcover-today-w480.webp 480w, assets/work/subcover-today-w800.webp 800w, assets/work/subcover-today.webp 1400w" sizes="(max-width: 980px) 92vw, 820px" alt="SubCover today screen in Arabic: absent teachers and substitutes assigned per period" width="1400" height="900" fetchpriority="high"></button></div>
+    <div class="cs-body">
+      <aside class="toc" aria-label="On this page"><p>On this page</p><a href="#problem">The problem</a><a href="#built">What I built</a><a href="#architecture">Architecture</a><a href="#decisions">Key decisions</a><a href="#quality">Quality and operations</a><a href="#next">What's next</a></aside>
+      <div><section class="cs-section" id="problem" aria-labelledby="problem-h"><h2 id="problem-h">The problem</h2><div class="prose"><p>The school's coordinator covered absences by hand from a large Excel workbook, checking for every period who is free, who has already covered enough lessons this week, and who teaches that class. The same checks had to be repeated every morning.</p></div></section><section class="cs-section" id="built" aria-labelledby="built-h"><h2 id="built-h">What I built</h2><div class="prose"><ul class="did"><li><b>Day board:</b> add absences (full day, some periods or early dismissal), press Distribute, review, then lock or change any cover. Every blocked choice shows the rule that blocks it.</li><li><b>Early dismissal:</b> proposes one-day lesson swaps with a teacher of the same class first, then covers whatever is left.</li><li><b>Uncovered periods:</b> suggests teachers who would become eligible if one supervision duty were released, and the closest candidates with the rules they fail.</li><li><b>Output:</b> substitution form PDF in English and Arabic, HR report in PDF and Excel, teacher notifications by WhatsApp link and email.</li><li><b>Setup:</b> imports the school's Excel workbook (teachers, classes, subjects, timetable) with a preview before saving.</li></ul></div></section><section class="cs-section" id="architecture" aria-labelledby="architecture-h"><h2 id="architecture-h">Architecture</h2><div class="prose"><p>Each school runs its own copy of the app with its own SQLite file, so there is nothing to install beyond .NET or Docker and no way for one school to see another's data. The vendor side is a separate application.</p></div><figure class="diagram"><svg viewBox="0 0 900 400" role="img" aria-labelledby="dt dd"><title id="dt">SubCover containers: each school runs its own app and database; the vendor only exchanges signed licenses with it.</title><desc id="dd">School staff use the SubCover school app, built with Blazor Server on .NET 10. It contains a pure scheduling engine and import, print and notification features, and stores data in one SQLite file per school. Teachers receive WhatsApp links and emails. A separate vendor control plane on ASP.NET Core and PostgreSQL manages schools and licenses and exchanges ECDSA-signed licenses, activation and heartbeat with the school app, without reading any school database.</desc><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs><rect x="20" y="30" width="210" height="92" rx="8" class="d-ext"/><text x="34" y="56" class="d-t">School staff</text><text x="34" y="78" class="d-s">coordinator · HR · admin</text><text x="34" y="97" class="d-s">English / Arabic</text><rect x="20" y="220" width="210" height="74" rx="8" class="d-ext"/><text x="34" y="246" class="d-t">Teachers</text><text x="34" y="268" class="d-s">WhatsApp link · email</text><rect x="280" y="20" width="320" height="230" rx="8" class="d-sys"/><text x="294" y="46" class="d-t">SubCover school app</text><text x="294" y="68" class="d-s">.NET 10 · Blazor Server · MudBlazor</text><rect x="300" y="90" width="280" height="64" rx="8" class="d-box"/><text x="314" y="116" class="d-t">Scheduling engine</text><text x="314" y="138" class="d-s">pure code, property-tested</text><rect x="300" y="168" width="280" height="64" rx="8" class="d-box"/><text x="314" y="194" class="d-t">Import · print · notify</text><text x="314" y="216" class="d-s">ClosedXML · QuestPDF · SMTP</text><rect x="280" y="300" width="320" height="70" rx="8" class="d-db"/><text x="294" y="326" class="d-t">SQLite</text><text x="294" y="348" class="d-s">one database file per school</text><rect x="660" y="20" width="220" height="150" rx="8" class="d-sys"/><text x="674" y="46" class="d-t">Vendor control plane</text><text x="674" y="68" class="d-s">ASP.NET Core · PostgreSQL</text><text x="674" y="87" class="d-s">schools · plans · licenses</text><text x="674" y="106" class="d-s">2FA · audit log</text><line x1="230" y1="76" x2="278" y2="76" class="d-line" marker-end="url(#ah)"/><line x1="278" y1="230" x2="232" y2="250" class="d-line" marker-end="url(#ah)"/><text x="236" y="232" class="d-l">notify</text><line x1="440" y1="252" x2="440" y2="298" class="d-line" marker-end="url(#ah)"/><line x1="602" y1="120" x2="658" y2="120" class="d-line" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="612" y="200" class="d-l">signed licenses (ECDSA P-256)</text><text x="612" y="218" class="d-l">activation · heartbeat</text><text x="612" y="300" class="d-s">The control plane never</text><text x="612" y="318" class="d-s">reads a school's database.</text></svg><figcaption>SubCover containers: each school runs its own app and database; the vendor only exchanges signed licenses with it.</figcaption></figure></section><section class="cs-section" id="decisions" aria-labelledby="decisions-h"><h2 id="decisions-h">Key decisions</h2><div class="decision"><h3>Keep the scheduling engine as pure code</h3><dl><dt>Situation</dt><dd>The rules are the product. They have to be right, easy to change, and explainable to a teacher who asks "why me?".</dd><dt>Decision</dt><dd>The engine takes the day's data in and returns assignments plus the reason for every rejected candidate. It does no I/O, so it is tested directly, including property-based tests (FsCheck) that check the rules hold for generated timetables.</dd><dt>Trade-off</dt><dd>More code to map data in and out of the engine, but its behaviour can be proven without a database or UI.</dd></dl></div><div class="decision"><h3>One database file per school</h3><dl><dt>Situation</dt><dd>Schools want their data on their own premises or account, and the product has to be simple to install.</dd><dt>Decision</dt><dd>SQLite, one file per school, behind EF Core.</dd><dt>Trade-off</dt><dd>No cross-school queries inside the app. Business data the vendor needs (plans, subscriptions) lives in the control plane instead.</dd></dl></div><div class="decision"><h3>Signed licenses instead of a phone-home database</h3><dl><dt>Situation</dt><dd>The vendor needs to sell and revoke licenses, but must never be able to read a school's records.</dd><dt>Decision</dt><dd>The control plane signs license tokens and commands with ECDSA P-256; the school app verifies them against published public keys. The private key is never in the repository or a database.</dd><dt>Trade-off</dt><dd>Key generation and rotation need a documented procedure, which is in the security baseline.</dd></dl></div></section><section class="cs-section" id="quality" aria-labelledby="quality-h"><h2 id="quality-h">Quality and operations</h2><div class="prose"><ul class="did"><li>Unit, component (bUnit) and property-based (FsCheck) tests, run in CI.</li><li>Pushing a version tag builds, tests and publishes Docker images and a GitHub release.</li><li>A vulnerable-package check runs in CI.</li><li>User guide in English and Arabic, and a demo script for sales calls.</li></ul></div></section><section class="cs-section" id="next" aria-labelledby="next-h"><h2 id="next-h">What's next</h2><div class="prose"><p>Phase 2 puts the same interface in a Windows desktop app for schools that don't want a server.</p></div></section>
+        <section class="cs-section" aria-label="More projects"><h2>More projects</h2><div class="next"><a href="masna3.html"><span>Previous project</span><b>Masna3</b></a><a href="clinicqueue.html"><span>Next project</span><b>ClinicQueue</b></a></div></section>
+      </div>
+    </div>
+  </div>
+  <section class="contact" aria-labelledby="contact-h">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 id="contact-h">Hiring a .NET or full-stack developer?</h2>
+        <p>I'm based in Cairo and ready to relocate to Saudi Arabia or elsewhere in the Gulf. Notice period: 30 days.</p>
+        <a class="big-mail" href="mailto:Kareemmoursy75432@gmail.com">Kareemmoursy75432@gmail.com</a>
+      </div>
+      <ul class="contact-list">
+        <li><span>WhatsApp</span><a href="https://wa.me/201063582529" target="_blank" rel="noopener">+20 106 358 2529</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/kareem-mohamed-swe/" target="_blank" rel="noopener">kareem-mohamed-swe</a></li>
+        <li><span>CV</span><a href="assets/Kareem_Mohamed_CV.pdf" download>Download PDF (3 pages)</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap foot-inner"><span class="colophon">© 2026 Kareem Mohamed</span><a href="#top">Back to top</a></div></footer>
+<dialog class="viewer" id="viewer" aria-label="Screenshot viewer"><form method="dialog"><button class="close">Close</button></form><div id="viewer-body"></div><p id="viewer-cap"></p></dialog>
+<script src="script.js"></script>
+</body>
+</html>

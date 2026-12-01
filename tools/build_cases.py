@@ -1,6 +1,6 @@
 import os
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
-BASE='https://kimoo193.github.io/portfolio/'
+BASE='https://kareem-mohamed.pages.dev/'
 
 def srcset(name, w):
     if w >= 1000:
@@ -28,11 +28,11 @@ def page(slug, title, ar, desc, impact, facts, hero, sections, prev, nxt):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} case study | Kareem Mohamed</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{BASE}{slug}.html">
+<link rel="canonical" href="{BASE}{slug}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kareem Mohamed">
-<meta property="og:url" content="{BASE}{slug}.html">
+<meta property="og:url" content="{BASE}{slug}">
 <meta property="og:title" content="{title} case study | Kareem Mohamed">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{BASE}assets/work/{hero[0]}.webp">
@@ -44,7 +44,7 @@ def page(slug, title, ar, desc, impact, facts, hero, sections, prev, nxt):
 <link rel="preload" href="assets/fonts/plex-cond-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"Article","headline":"{title}: case study","description":"{desc}","url":"{BASE}{slug}.html","image":"{BASE}assets/work/{hero[0]}.webp","author":{{"@type":"Person","name":"Kareem Mohamed Morsy","url":"{BASE}"}},"dateModified":"2026-12-01"}}
+{{"@context":"https://schema.org","@type":"Article","headline":"{title}: case study","description":"{desc}","url":"{BASE}{slug}","image":"{BASE}assets/work/{hero[0]}.webp","author":{{"@type":"Person","name":"Kareem Mohamed Morsy","url":"{BASE}"}},"dateModified":"2026-12-01"}}
 </script>
 <link rel="stylesheet" href="style.css">
 <script>(function(){{document.documentElement.classList.add('js');var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}})();</script>
@@ -158,7 +158,7 @@ masna3 = page('masna3', 'Masna3', 'مصنع',
    ('quality', 'Quality and operations', '<div class="prose"><ul class="did"><li><b>265 automated tests:</b> 87 domain, 26 application and 152 integration tests that run against real PostgreSQL containers (Testcontainers).</li><li><b>CI/CD:</b> GitHub Actions runs everything on each commit; a deploy happens only when all tests pass.</li><li><b>Production:</b> one Docker container on Render (Frankfurt) with PostgreSQL on Neon, secrets only in the host\'s environment, <code>/health</code> and <code>/health/ready</code> endpoints, and an uptime check every ten minutes.</li><li><b>Runbook:</b> releases, rollback, backups and a rehearsed restore are written down. A September 2026 expert review is recorded with what was found and fixed.</li></ul></div>'),
    ('screens', 'Screens', '<div class="gallery"><figure>' + shot('masna3-trial-balance', 1280, 800, 'Masna3 trial balance in Arabic with opening balances and debit and credit movements', 'Masna3: trial balance (test account)', 'Trial balance') + '<figcaption>Trial balance generated from operations (test account).</figcaption></figure><figure>' + shot('masna3-dashboard', 1366, 900, 'Masna3 dashboard in Arabic with production, contractor and monthly result cards', 'Masna3: dashboard on a fresh account', 'Dashboard') + '<figcaption>Dashboard on a fresh account, before any movements are recorded.</figcaption></figure></div>'),
   ],
-  ('Next project', 'subcover.html', 'SubCover'), ('After that', 'clinicqueue.html', 'ClinicQueue'))
+  ('Next project', 'subcover', 'SubCover'), ('After that', 'clinicqueue', 'ClinicQueue'))
 
 # ---------------- SubCover ----------------
 s_svg = svg('0 0 900 400',
@@ -193,7 +193,7 @@ subcover = page('subcover', 'SubCover', 'الاحتياط',
    ('quality', 'Quality and operations', '<div class="prose"><ul class="did"><li>Unit, component (bUnit) and property-based (FsCheck) tests, run in CI.</li><li>Pushing a version tag builds, tests and publishes Docker images and a GitHub release.</li><li>A vulnerable-package check runs in CI.</li><li>User guide in English and Arabic, and a demo script for sales calls.</li></ul></div>'),
    ('next', "What's next", '<div class="prose"><p>Phase 2 puts the same interface in a Windows desktop app for schools that don\'t want a server.</p></div>'),
   ],
-  ('Previous project', 'masna3.html', 'Masna3'), ('Next project', 'clinicqueue.html', 'ClinicQueue'))
+  ('Previous project', 'masna3', 'Masna3'), ('Next project', 'clinicqueue', 'ClinicQueue'))
 
 # ---------------- ClinicQueue ----------------
 c_svg = svg('0 0 900 330',
@@ -229,7 +229,7 @@ clinic = page('clinicqueue', 'ClinicQueue', 'طابور العيادة',
    ('quality', 'Quality and operations', '<div class="prose"><ul class="did"><li>140+ unit and integration tests; integration tests run on real PostgreSQL with Testcontainers.</li><li>k6 load tests, a security pass, and a backup and restore drill.</li><li>CI on every change. Docker Compose with Nginx for deployment, with backup and monitoring helpers.</li><li>Written spec, plan and API contracts (GitHub Spec Kit) before the code.</li></ul></div>'),
    ('screens', 'Screens', '<div class="gallery"><figure>' + shot('clinic-ar', 575, 1000, 'Patient screen in Arabic, right to left', 'ClinicQueue: the patient screen in Arabic', None, True) + '<figcaption>The same patient screen in Arabic, right to left.</figcaption></figure></div>'),
   ],
-  ('Previous project', 'subcover.html', 'SubCover'), ('Back to', './#work', 'All projects'))
+  ('Previous project', 'subcover', 'SubCover'), ('Back to', './#work', 'All projects'))
 
 for slug, html in (('masna3', masna3), ('subcover', subcover), ('clinicqueue', clinic)):
     open(OUT + slug + '.html', 'w', encoding='utf-8').write(html)

@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://kimoo193.github.io/portfolio/</loc>
+    <loc>https://kareem-mohamed.pages.dev/</loc>
     <lastmod>2026-12-01</lastmod>
-    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/masna3-materials.webp</image:loc></image:image>
-    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/subcover-today.webp</image:loc></image:image>
-    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/clinic-en.webp</image:loc></image:image>
-    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/crm-landing.webp</image:loc></image:image>
+    <image:image><image:loc>https://kareem-mohamed.pages.dev/assets/work/masna3-materials.webp</image:loc></image:image>
+    <image:image><image:loc>https://kareem-mohamed.pages.dev/assets/work/subcover-today.webp</image:loc></image:image>
+    <image:image><image:loc>https://kareem-mohamed.pages.dev/assets/work/clinic-en.webp</image:loc></image:image>
+    <image:image><image:loc>https://kareem-mohamed.pages.dev/assets/work/crm-landing.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://kimoo193.github.io/portfolio/masna3.html</loc>
+    <loc>https://kareem-mohamed.pages.dev/masna3</loc>
     <lastmod>2026-12-01</lastmod>
-    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/masna3-materials.webp</image:loc></image:image>
-    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/masna3-trial-balance.webp</image:loc></image:image>
+    <image:image><image:loc>https://kareem-mohamed.pages.dev/assets/work/masna3-materials.webp</image:loc></image:image>
+    <image:image><image:loc>https://kareem-mohamed.pages.dev/assets/work/masna3-trial-balance.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://kimoo193.github.io/portfolio/subcover.html</loc>
+    <loc>https://kareem-mohamed.pages.dev/subcover</loc>
     <lastmod>2026-12-01</lastmod>
-    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/subcover-today.webp</image:loc></image:image>
+    <image:image><image:loc>https://kareem-mohamed.pages.dev/assets/work/subcover-today.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://kimoo193.github.io/portfolio/clinicqueue.html</loc>
+    <loc>https://kareem-mohamed.pages.dev/clinicqueue</loc>
     <lastmod>2026-12-01</lastmod>
-    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/clinic-en.webp</image:loc></image:image>
-    <image:image><image:loc>https://kimoo193.github.io/portfolio/assets/work/clinic-ar.webp</image:loc></image:image>
+    <image:image><image:loc>https://kareem-mohamed.pages.dev/assets/work/clinic-en.webp</image:loc></image:image>
+    <image:image><image:loc>https://kareem-mohamed.pages.dev/assets/work/clinic-ar.webp</image:loc></image:image>
   </url>
 </urlset>

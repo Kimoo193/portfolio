@@ -572,7 +572,8 @@ html { scroll-behavior: auto; }
   .js .hero-copy > :not(.name):not(.avatar) { animation: rise .8s var(--ease-out) var(--d, 0s) both, fade-in .6s var(--ease-out) var(--d, 0s) both; }
   .js .hero-copy > .name-ar { --d: .12s; }
   .js .hero-copy > .title-line { --d: .16s; }
-  .js .hero-copy > .lede { --d: .2s; }
+  /* the lede is the LCP element: it slides with the copy but never starts invisible */
+  .js .hero-copy > .lede { animation: rise .8s var(--ease-out) both; }
   .js .hero-copy > .role-line { --d: .24s; }
   .js .hero-copy > .cta { --d: .28s; }
   .js .hero-copy > .status { --d: .32s; }
